@@ -17,7 +17,7 @@
 - **已收錄真實實戰案例**：`5` 個（每個皆含獨立 `SKILL.md`）
 - **已涵蓋國家／地區（5）**：台灣、德國、日本、美國、韓國
 - **已涵蓋產業（5）**：代理式電商零售、在地電信與高齡客服、精密智慧製造、連鎖餐飲營運、醫療保險與臨床行政
-- **最後自動更新時間**：`2026-12-28 08:48 GMT+8`
+- **最後自動更新時間**：`2026-12-28 11:44 GMT+8`
 
 ## 🗂️ 每日實戰期刊總覽
 
@@ -25,10 +25,10 @@
 | --- | --- | --- | --- | --- |
 | `2026-12-28` | [跨國五城五業實戰精選：餐飲 AI 店長、代理商務讀頁戰、醫保 A2A 協商、地方客服副駕與工業 MCP 產線](https://lohastaiwan.github.io/daily-ai-agent-ideas/?date=2026-12-28) | 🇹🇼台灣(連鎖餐飲營運) / 🇰🇷韓國(代理式電商零售) / 🇺🇸美國(醫療保險與臨床行政) / 🇯🇵日本(在地電信與高齡客服) / 🇩🇪德國(精密智慧製造) | [editions/2026-12-28.md](editions/2026-12-28.md) | [skills/2026-12-28/](skills/2026-12-28/) |
 
-## ⚙️ 雙引擎自動化架構
+## ⚙️ 雙引擎全自動化架構（每天上午 08:00 台北時間）
 
-1. **主引擎 — Antigravity Cloud Cron Trigger（每日台北時間 08:00）**：免額外設定 API Key，自動透過即時全球搜尋驗證跨國案例與社群熱度，寫入 `data/editions.json` 並執行 `python3 scripts/build_and_validate.py` 完成驗證、去重、輸出 Markdown 與 `SKILL.md`，自動推送至 `main` 觸發 GitHub Pages 更新。
-2. **備援／擴充引擎 — GitHub Actions（`.github/workflows/daily-agent-ideas.yml`）**：每次 `push` 自動執行 Schema 與 URL 真實性檢查；若於 Repo Secrets 設定 `GEMINI_API_KEY`，亦可隨時手動觸發 `workflow_dispatch` 執行 Gemini Google Search Grounding 補跑。
+1. **引擎 A — GitHub Actions 雲端排程（`.github/workflows/daily-agent-ideas.yml`）**：排定每日台北時間 **08:00（`UTC 00:00`）** 自動執行 `scripts/run_daily_ideas.py`，呼叫 Gemini Google Search Grounding 搜尋最新五國五業案例並自動提交推送刷新 GitHub Pages。只需前往本 Repo **Settings → Secrets and variables → Actions** 新增一組 `GEMINI_API_KEY` 即可全年無休關機自動跑。
+2. **引擎 B — Google Antigravity 專案技能（`daily-global-ai-agent-curator`）**：已預裝為 Antigravity 專案／全域技能（免 API Key），可直接於 Antigravity 對話或搭配 `/schedule` 每日 08:00 執行，透過即時全球搜尋驗證案例後執行 `python3 scripts/build_and_validate.py` 自動推送更新。
 
 ## 🚀 如何安裝每日精選的 Google Antigravity 技能（`SKILL.md`）
 

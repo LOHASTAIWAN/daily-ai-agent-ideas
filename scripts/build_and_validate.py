@@ -292,10 +292,10 @@ def render_readme(editions: list[dict[str, Any]], updated_at: str) -> str:
 
     lines.extend([
         "",
-        "## ⚙️ 雙引擎自動化架構",
+        "## ⚙️ 雙引擎全自動化架構（每天上午 08:00 台北時間）",
         "",
-        "1. **主引擎 — Antigravity Cloud Cron Trigger（每日台北時間 08:00）**：免額外設定 API Key，自動透過即時全球搜尋驗證跨國案例與社群熱度，寫入 `data/editions.json` 並執行 `python3 scripts/build_and_validate.py` 完成驗證、去重、輸出 Markdown 與 `SKILL.md`，自動推送至 `main` 觸發 GitHub Pages 更新。",
-        "2. **備援／擴充引擎 — GitHub Actions（`.github/workflows/daily-agent-ideas.yml`）**：每次 `push` 自動執行 Schema 與 URL 真實性檢查；若於 Repo Secrets 設定 `GEMINI_API_KEY`，亦可隨時手動觸發 `workflow_dispatch` 執行 Gemini Google Search Grounding 補跑。",
+        "1. **引擎 A — GitHub Actions 雲端排程（`.github/workflows/daily-agent-ideas.yml`）**：排定每日台北時間 **08:00（`UTC 00:00`）** 自動執行 `scripts/run_daily_ideas.py`，呼叫 Gemini Google Search Grounding 搜尋最新五國五業案例並自動提交推送刷新 GitHub Pages。只需前往本 Repo **Settings → Secrets and variables → Actions** 新增一組 `GEMINI_API_KEY` 即可全年無休關機自動跑。",
+        "2. **引擎 B — Google Antigravity 專案技能（`daily-global-ai-agent-curator`）**：已預裝為 Antigravity 專案／全域技能（免 API Key），可直接於 Antigravity 對話或搭配 `/schedule` 每日 08:00 執行，透過即時全球搜尋驗證案例後執行 `python3 scripts/build_and_validate.py` 自動推送更新。",
         "",
         "## 🚀 如何安裝每日精選的 Google Antigravity 技能（`SKILL.md`）",
         "",

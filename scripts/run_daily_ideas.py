@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Optional backup / GitHub Actions runner using Gemini API with Google Search Grounding.
-Primary daily 08:00 Asia/Taipei updates run via Antigravity Cloud Cron Trigger (no API key needed).
-If GEMINI_API_KEY is configured in GitHub Secrets, this script can also generate a new edition on demand.
+Daily Global AI Agent Ideas — Automated Gemini + Google Search Grounding Engine.
+
+Runs on GitHub Actions every day at 08:00 Asia/Taipei (UTC 00:00) or manually via workflow_dispatch.
+Also works seamlessly alongside Antigravity Cloud Cron Trigger / manual curation:
+if today's edition already exists in data/editions.json, it validates and exits cleanly without duplicating.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -21,7 +24,10 @@ EDITIONS_FILE = ROOT / "data" / "editions.json"
 SEEN_FILE = ROOT / "data" / "seen_cases.json"
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODELS = [
+    os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+    "gemini-2.5-pro",
+]
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 
@@ -29,7 +35,7 @@ def load_seen_summary() -> str:
     if not SEEN_FILE.exists():
         return "（目前尚無歷史收錄）"
     data = json.loads(SEEN_FILE.read_text(encoding="utf-8"))
-    recent = data.get("cases", [])[:25]
+    recent = data.get("cases", [])[:35]
     return "\n".join(
         f"- [{c['date']}] {c['country']}・{c['city']} | {c['industry']} | {c['headline']} ({c['source_url']})"
         for c in recent
@@ -38,23 +44,24 @@ def load_seen_summary() -> str:
 
 def build_prompt(today_str: str, seen_text: str) -> str:
     return f"""你是「全球每日 AI Agent 實戰創意點子策展總編」。今天是台北時間 {today_str}。
-請使用 Google Search Grounding 窮盡搜尋全球真實發生的 AI Agent 跨領域落地案例（須在 X / Reddit / Facebook / Instagram / Discord 等社群有高度討論度），精選出 **5 個不同國家／城市 × 5 個不同產業** 的真實案例。
+請使用 Google Search Grounding 窮盡搜尋全球最新真實發生的 AI Agent 跨領域落地案例（須在 X / Reddit / Facebook / Instagram / Discord 等社群媒體有超高討論度），嚴選 **5 個不同國家／城市 × 5 個不同產業** 的真實落地案例。
 
-嚴格規定：
-1. 每個案例必須是真實企業、組織或開發者已落地的 AI Agent 案例，附上真實可驗證的原始網址 `source.url` 與發布日期 `source.date`（YYYY-MM-DD），絕不捏造網址或數據。
-2. 不可與以下近期已收錄案例重複：
+嚴格規定（缺一不可）：
+1. 每個案例必須是真實企業、醫療機構、地方服務、工廠或獨立開發者已上線落地的 AI Agent 專案，附上真實可驗證的原始網址 `source.url`、`source.publisher` 與精確發布日期 `source.date`（YYYY-MM-DD）。嚴禁捏造網址或假案例。
+2. 每個案例必須附上跨社群媒體（從 X、Reddit、Facebook、Instagram、Discord、Threads、GitHub 中至少列出 2 個）的真實討論焦點摘要與熱度。
+3. 不可與以下近期已收錄案例重複（相同專案、相同 URL 均禁止）：
 {seen_text}
-3. 每個案例必須提供完整「即插即用」雙重架構：
-   - `system_prompt`：可直接貼入 Google AI Studio 的繁體中文專業 System Prompt（含角色、任務、決策規則、防呆護欄、輸出格式）。
-   - `skill_md`：含完整 YAML frontmatter (`name`, `description`) 的 Google Antigravity `SKILL.md`。
-   - `practice_drill`：包含一段可直接複製測試的真實模擬輸入 `sample_input` 與至少 3 條 `checklist`。
+4. 每個案例必須提供完整「即插即用」雙重架構：
+   - `system_prompt`：繁體中文撰寫、專業精緻、可直接貼入 Google AI Studio 的完整 System Prompt（含 Role、核心任務、決策樹／演算法則、合規／安全護欄、明確輸出格式）。
+   - `skill_md`：含標準 YAML frontmatter (`name`, `description`) 的 Google Antigravity `SKILL.md`。
+   - `practice_drill`：包含一段可直接複製貼入實測的真實模擬輸入 `sample_input` 與至少 3 條驗收 `checklist`。
 
-請僅輸出符合以下結構的純 JSON 物件（不要加上 markdown code fence 之外的說明文字）：
+請僅輸出符合以下 Schema 的純 JSON 物件（不要任何額外文字）：
 {{
   "date": "{today_str}",
   "title": "跨國五城五業實戰精選：...",
-  "summary": "今日為您精選來自...的 5 個真實 AI Agent 跨領域落地案例，橫跨...",
-  "practice_recommendation": "建議今天挑選案例...，直接代入...",
+  "summary": "今日為您嚴選來自...的 5 個真實 AI Agent 跨領域落地案例，橫跨...",
+  "practice_recommendation": "建議今天優先演練【案例 X】或【案例 Y】，直接代入...",
   "cases": [
     {{
       "slug": "lowercase-hyphen-slug",
@@ -65,7 +72,7 @@ def build_prompt(today_str: str, seen_text: str) -> str:
       "role_title": "行業角色名稱",
       "headline": "一句話落地核心亮點",
       "role_background": "角色與真實專案背景描述",
-      "pain_point": "核心痛點",
+      "pain_point": "核心營運痛點",
       "implementation": "具體 AI Agent 架構與落地做法",
       "impact_metric": "真實來源揭露之量化成效",
       "source": {{
@@ -82,7 +89,7 @@ def build_prompt(today_str: str, seen_text: str) -> str:
         "discussion_url": ""
       }},
       "system_prompt": "# Role: ...",
-      "skill_md": "---\\nname: ...\\ndescription: ...\\n---\\n# ...",
+      "skill_md": "---\\nname: lowercase-hyphen-slug\\ndescription: ...\\n---\\n# ...",
       "practice_drill": {{
         "scenario_title": "實作情境名稱",
         "sample_input": "可直接貼入測試的完整模擬輸入資料",
@@ -94,13 +101,13 @@ def build_prompt(today_str: str, seen_text: str) -> str:
 """
 
 
-def call_gemini(prompt: str) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
+def call_gemini(prompt: str, model: str) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
         "generationConfig": {
-            "temperature": 0.4,
+            "temperature": 0.35,
             "responseMimeType": "application/json",
         },
     }
@@ -121,26 +128,57 @@ def call_gemini(prompt: str) -> dict:
 
 
 def main() -> int:
-    today_str = os.environ.get("TARGET_DATE") or datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+    parser = argparse.ArgumentParser(description="Daily Global AI Agent Ideas automation runner")
+    parser.add_argument("--self-test", action="store_true", help="Validate existing dataset & build artifacts only")
+    parser.add_argument("--dry-run", action="store_true", help="Generate and validate in memory without modifying repo files")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return subprocess.call([sys.executable, str(ROOT / "scripts" / "build_and_validate.py")])
+
+    today_str = (os.environ.get("TARGET_DATE") or "").strip() or datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
     payload = json.loads(EDITIONS_FILE.read_text(encoding="utf-8"))
     if any(e["date"] == today_str for e in payload.get("editions", [])):
         print(f"ℹ️ Edition {today_str} already exists. Running build_and_validate.py only.")
         return subprocess.call([sys.executable, str(ROOT / "scripts" / "build_and_validate.py")])
 
     if not API_KEY:
-        print("ℹ️ GEMINI_API_KEY not set; skipping Gemini backup run (primary automation uses Antigravity Daily Trigger).")
+        print("::warning::GEMINI_API_KEY secret is not configured yet. Skipping live Gemini fetch.")
         return subprocess.call([sys.executable, str(ROOT / "scripts" / "build_and_validate.py")])
 
-    print(f"🔎 Generating daily AI Agent edition for {today_str} via {MODEL} + Google Search Grounding...")
-    new_edition = call_gemini(build_prompt(today_str, load_seen_summary()))
-    new_edition["date"] = today_str
-    payload["editions"].insert(0, new_edition)
-    EDITIONS_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Import validator locally to verify before writing
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_and_validate  # noqa: E402
 
-    rc = subprocess.call([sys.executable, str(ROOT / "scripts" / "build_and_validate.py")])
-    if rc != 0:
-        print("❌ Generated edition failed validation.", file=sys.stderr)
-    return rc
+    prompt = build_prompt(today_str, load_seen_summary())
+    last_err = ""
+    for model in dict.fromkeys(DEFAULT_MODELS):
+        try:
+            print(f"🔎 Generating daily AI Agent edition for {today_str} via {model} + Google Search Grounding...")
+            new_edition = call_gemini(prompt, model)
+            new_edition["date"] = today_str
+            candidate_payload = {
+                **payload,
+                "editions": [new_edition, *payload["editions"]],
+            }
+            errors = build_and_validate.validate_editions(candidate_payload)
+            if errors:
+                last_err = "; ".join(errors)
+                print(f"⚠️ Model {model} output failed validation: {last_err}", file=sys.stderr)
+                continue
+
+            if args.dry_run:
+                print(f"✅ Dry-run succeeded for {today_str} with {len(new_edition['cases'])} validated cases.")
+                return 0
+
+            EDITIONS_FILE.write_text(json.dumps(candidate_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return subprocess.call([sys.executable, str(ROOT / "scripts" / "build_and_validate.py")])
+        except (urllib.error.URLError, json.JSONDecodeError, KeyError, TimeoutError) as exc:
+            last_err = str(exc)
+            print(f"⚠️ Model {model} failed: {exc}", file=sys.stderr)
+
+    print(f"❌ All models failed to produce a valid edition for {today_str}: {last_err}", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":
