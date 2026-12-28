@@ -1,0 +1,52 @@
+name: Validate & Daily AI Agent Ideas Sync
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "指定日期 (YYYY-MM-DD，留空預設今日台北時間)"
+        required: false
+        default: ""
+  schedule:
+    # 台北時間 08:15 (UTC 00:15) 備援檢查：若 Antigravity 主排程尚未推送今日期數且已設 GEMINI_API_KEY，則自動補跑
+    - cron: "15 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run backup generator (only on schedule/manual when GEMINI_API_KEY is configured and today is missing)
+        if: github.event_name != 'push'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
+        run: python3 scripts/run_daily_ideas.py
+
+      - name: Validate schema and rebuild Markdown/SKILL.md artifacts
+        run: python3 scripts/build_and_validate.py
+
+      - name: Commit and push updated artifacts if changed
+        if: github.event_name != 'push'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "daily-ai-agent-bot"
+            git config user.email "bot@lohastaiwan.github.io"
+            git add data/ editions/ skills/ README.md
+            git commit -m "chore(daily): sync global AI Agent ideas & SKILL.md archive"
+            git push
+          else
+            echo "No changes to commit."
+          fi

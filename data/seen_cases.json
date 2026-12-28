@@ -1,0 +1,56 @@
+{
+  "updated_at": "2026-12-28 08:48 GMT+8",
+  "total_cases": 5,
+  "cases": [
+    {
+      "date": "2026-12-28",
+      "slug": "tw-hotpot-ai-store-manager",
+      "country": "台灣",
+      "city": "台北",
+      "industry": "連鎖餐飲營運",
+      "headline": "六扇門 × WiXtar 星益欣導入 Agentic AI，貫穿巡店、備料預警與人力排班",
+      "source_url": "https://finance.technews.tw/2026/06/03/wixtar/",
+      "url_hash": "3f73bbbe278b50e9"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "kr-agentic-commerce-pdp-optimizer",
+      "country": "韓國",
+      "city": "首爾",
+      "industry": "代理式電商零售",
+      "headline": "NAVER AI Shopping Agent 帶動 GMV 飆升 82%，引爆全球電商「AI 可讀商品頁」革命",
+      "source_url": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034720",
+      "url_hash": "f01fbfed65d872dc"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "us-healthcare-a2a-prior-auth",
+      "country": "美國",
+      "city": "舊金山",
+      "industry": "醫療保險與臨床行政",
+      "headline": "SuperDial 突破 1,100 萬通醫保 AI 通話並獲 3,850 萬美元融資，開啟醫療 × 保險 A2A 協商",
+      "source_url": "https://www.fiercehealthcare.com/health-tech/superdial-secures-385m-advance-agent-agent-communication-between-providers-and-payers",
+      "url_hash": "b842ebe576d8b5a1"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "jp-local-contact-center-copilot",
+      "country": "日本",
+      "city": "秋田",
+      "industry": "在地電信與高齡客服",
+      "headline": "秋田有線電視導入 CATV AI Agent，即時理解方言與高齡客訴、自動跳出排錯清單與通話紀要",
+      "source_url": "https://itbusinesstoday.com/tech/ai/akita-cable-tv-launches-catv-ai-agent-for-contact-centers/",
+      "url_hash": "0ae8b78177eedc90"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "de-industrial-mcp-production-agent",
+      "country": "德國",
+      "city": "埃爾朗根",
+      "industry": "精密智慧製造",
+      "headline": "西門子埃爾朗根燈塔工廠部署 Eigen 工程 Agent 與 MCP 架構，工程工時銳減 85%、上市提速 40%",
+      "source_url": "https://www.automotivedesignmanufacturing.com/product-development/news/22976730/siemens-cuts-engineering-effort-by-85-timetomarket-by-40-at-ai-pilot-plant",
+      "url_hash": "8087cb3ca2176641"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球每日 AI Agent 實戰點子日報｜跨國五城五業 × 即插即用 SKILL.md 演練平台</title>
+  <meta name="description" content="每天上午 8:00 自動搜尋全球真實 AI Agent 跨領域落地案例，驗證出處日期與 X/Reddit/FB/IG/Discord 社群熱議，提供即插即用 Google AI Studio System Prompt 與 Google Antigravity SKILL.md 每日實作演練。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <div class="masthead-top">
+        <div class="edition-meta-line">
+          <span class="meta-schedule">每日 08:00 GMT+8 自動策展</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="meta-updated">載入最新同步時間...</span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-ghost" id="btn-copy-edition-md" title="複製本期完整 Markdown 戰報">
+            複製本期 Markdown
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/LOHASTAIWAN/daily-ai-agent-ideas" target="_blank" rel="noopener noreferrer">
+            GitHub 原始碼庫 ↗
+          </a>
+          <button type="button" class="btn btn-outline" id="btn-theme-toggle" aria-label="切換深淺主題">
+            夜間工坊
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-brand">
+        <h1>全球每日 AI Agent 實戰點子日報</h1>
+        <p class="masthead-subtitle">
+          窮盡搜尋全球真實落地跨領域案例 × X / Reddit / FB / IG / Discord 社群熱議驗證 × 即插即用 System Prompt &amp; Google Antigravity <code>SKILL.md</code>
+        </p>
+      </div>
+
+      <div class="stats-bar" aria-label="累積策展與演練統計">
+        <div class="stat-cell">
+          <span class="stat-label">累積發佈期數</span>
+          <strong class="stat-value" id="stat-editions">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">真實落地案例</span>
+          <strong class="stat-value" id="stat-cases">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">覆蓋國家／產業</span>
+          <strong class="stat-value" id="stat-coverage">—</strong>
+        </div>
+        <div class="stat-cell stat-cell-accent">
+          <span class="stat-label">我的累計實作演練</span>
+          <strong class="stat-value" id="stat-practiced">0 / 0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="control-strip" aria-label="期數切換與篩選工具">
+    <div class="container control-inner">
+      <div class="edition-rail" id="edition-rail" role="tablist" aria-label="每日期刊日期">
+        <!-- Populated dynamically from data/editions.json -->
+      </div>
+
+      <div class="filter-row">
+        <label class="search-wrap" for="search-input">
+          <span class="sr-only">搜尋案例、國家、產業或關鍵字</span>
+          <input type="search" id="search-input" placeholder="搜尋案例、公司、痛點、城市或 Prompt 關鍵字..." autocomplete="off" />
+        </label>
+
+        <select id="filter-industry" aria-label="篩選產業">
+          <option value="all">全部產業</option>
+        </select>
+
+        <select id="filter-platform" aria-label="篩選社群熱議來源">
+          <option value="all">全部社群來源</option>
+          <option value="X">X (Twitter)</option>
+          <option value="Reddit">Reddit</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Discord">Discord</option>
+          <option value="Threads">Threads</option>
+          <option value="GitHub">GitHub</option>
+        </select>
+
+        <label class="checkbox-toggle" for="filter-unpracticed">
+          <input type="checkbox" id="filter-unpracticed" />
+          <span>僅顯示待演練</span>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <section class="briefing-card" id="briefing-section" aria-live="polite">
+      <div class="briefing-header">
+        <div>
+          <p class="eyebrow" id="briefing-date-label">載入中...</p>
+          <h2 id="briefing-title">正在讀取全球 AI Agent 實戰資料庫...</h2>
+        </div>
+        <div class="briefing-progress-box" id="briefing-progress-box">
+          <div class="progress-meta">
+            <span>本期演練進度</span>
+            <strong id="edition-progress-text">0 / 5</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="edition-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="briefing-grid" id="briefing-grid">
+        <div class="briefing-item">
+          <h3>跨國五城五業精選</h3>
+          <p id="briefing-summary">—</p>
+        </div>
+        <div class="briefing-item">
+          <h3>「即插即用」雙重架構</h3>
+          <p>每個案例皆附完整 <strong>System Prompt</strong>（可直接貼入 Google AI Studio 測試）與標準 <strong>Google Antigravity <code>SKILL.md</code></strong>（可一鍵複製或下載至 <code>.agent/skills/</code>），並附可直接實測的模擬情境數據。</p>
+        </div>
+        <div class="briefing-item briefing-item-highlight">
+          <h3>今日實作建議</h3>
+          <p id="briefing-recommendation">—</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases-section" aria-label="每日精選實戰案例">
+      <div class="section-bar">
+        <span class="result-count" id="result-count">共 0 個案例</span>
+        <div class="section-bar-actions">
+          <button type="button" class="btn-link" id="btn-expand-all">全部切換至 SKILL.md</button>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <button type="button" class="btn-link" id="btn-prompt-all">全部切換至 System Prompt</button>
+        </div>
+      </div>
+
+      <div id="cases-container" class="cases-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <section class="archive-howto" aria-label="每日自動化彙整與安裝說明">
+      <div class="howto-grid">
+        <article class="howto-block">
+          <h3>每日 08:00 自動化彙整機制</h3>
+          <p>本網站直接驅動自 GitHub 專案中的結構化資料庫 <code>data/editions.json</code>。每天台灣時間上午 08:00 排程自動搜尋全球真實 AI Agent 案例、驗證來源日期與社群討論度、執行跨日去重檢核，並同步歸檔至 <code>editions/YYYY-MM-DD.md</code> 與 <code>skills/YYYY-MM-DD/</code> 後推送上線。</p>
+        </article>
+        <article class="howto-block">
+          <h3>30 秒安裝 Google Antigravity 專案技能</h3>
+          <ol>
+            <li>在任一案例下方切換至 <strong>Antigravity <code>SKILL.md</code></strong> 分頁，點擊「下載 SKILL.md」或「一鍵複製」。</li>
+            <li>將檔案存入專案的 <code>.agent/skills/&lt;skill-slug&gt;/SKILL.md</code>。</li>
+            <li>切換至 <strong>每日演練沙盒</strong> 複製模擬輸入，立即實戰驗證並勾選驗收清單完成今日打卡。</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>全球每日 AI Agent 實戰點子日報 · 由 <a href="https://github.com/LOHASTAIWAN/daily-ai-agent-ideas" target="_blank" rel="noopener noreferrer">LOHASTAIWAN/daily-ai-agent-ideas</a> 每日自動建置發佈</p>
+      <a href="#top" class="btn-link">回到頂部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

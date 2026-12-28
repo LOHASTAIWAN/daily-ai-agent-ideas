@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-28 08:48 GMT+8",
+  "editions": [
+    {
+      "date": "2026-12-28",
+      "title": "跨國五城五業實戰精選：餐飲 AI 店長、代理商務讀頁戰、醫保 A2A 協商、地方客服副駕與工業 MCP 產線",
+      "summary": "今日為您嚴選來自 台灣台北、韓國首爾、美國舊金山、日本秋田、德國埃爾朗根 的 5 個 2026 年真實發生並已正式落地的 AI Agent 跨領域案例，橫跨 連鎖餐飲營運、代理式電商零售、醫療保險核銷、在地電信客服 與 精密智慧製造。所有案例皆經跨社群熱議驗證並附真實出處與發布日期。",
+      "practice_recommendation": "建議今天優先演練【案例 1：連鎖餐飲 24 小時 AI 店長】或【案例 2：代理式電商 AI 可讀商品頁重構師】，直接套用下方提供的真實模擬數據貼入 Google AI Studio 或安裝為 Antigravity SKILL.md，10 分鐘內即可產出可落地的營運巡檢表或商品頁體檢報告。",
+      "cases": [
+        {
+          "slug": "tw-hotpot-ai-store-manager",
+          "country": "台灣",
+          "city": "台北",
+          "flag": "🇹🇼",
+          "industry": "連鎖餐飲營運",
+          "role_title": "連鎖火鍋門市營運督導與店長（24 小時不下班 AI 店長）",
+          "headline": "六扇門 × WiXtar 星益欣導入 Agentic AI，貫穿巡店、備料預警與人力排班",
+          "role_background": "明基佳世達集團旗下餐飲科技品牌 WiXtar 星益欣，攜手台灣平價個人鍋巨頭「六扇門時尚湯鍋」，於 2026 年 COMPUTEX 實境展演並推進連鎖門市導入「24 小時不下班的 AI 店長」。針對年產值達 400 億台幣的台灣火鍋市場與餐飲薪資年增 7.5% 卻仍嚴重缺工的現場痛點，將門市營運從「靠資深店長經驗盯場」升級為 Agentic AI 主動決策。",
+          "pain_point": "連鎖餐飲長期面臨高流動率與管理斷層：尖峰時段店長難以同時監控自助吧補貨、內場備料損耗、員工服儀衛生與排班人力缺口，一旦補料不及或食安疏失便立即引發 Google 評論負評與食材報廢。",
+          "implementation": "結合 WiXtar AI 決策中台（串接 POS 銷量、庫存、排班等六大數據）與全景 AIoT 視覺巡店相機（1 台全景＋4 支 IP Camera），由 AI 店長 Agent 24 小時主動偵測員工服儀／口罩合規、餐中自助吧缺貨與尖峰備料水位，並依據天氣與歷史來客曲線自動推送補貨工單、人力調度建議與總部戰情預警。",
+          "impact_metric": "覆蓋前台點餐、餐中 AIoT 巡檢、備料預警到總部決策全流程；資策會 MIC（2026/09）同期數據亦顯示台灣已有 39% 組織導入 AI Agent、23% 擴大內部流程應用。",
+          "source": {
+            "title": "佳世達旗下星益欣 Agentic AI 落地！六扇門聘「24 小時不休假 AI 店長」",
+            "publisher": "TechNews 財經新報",
+            "date": "2026-06-03",
+            "url": "https://finance.technews.tw/2026/06/03/wixtar/"
+          },
+          "additional_sources": [
+            {
+              "title": "2027 餐飲零售 AI 趨勢：六扇門 × WiXtar 24 小時 AI 店長深度追蹤",
+              "publisher": "WiXtar 星益欣官方報告",
+              "date": "2026-10-22",
+              "url": "https://www.wixtar.com/resources/blog/46-ai-trend-2027"
+            },
+            {
+              "title": "Agentic AI 進駐 400 億火鍋市場：明基佳世達旗下 WiXtar 攜手六扇門打造首間 AI 火鍋店",
+              "publisher": "CIO Taiwan",
+              "date": "2026-06-04",
+              "url": "https://www.cio.com.tw/114319/"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "Facebook",
+              "Instagram",
+              "Threads"
+            ],
+            "heat_level": "超高",
+            "summary": "在 Facebook 台灣餐飲創業與加盟主社團、Threads 與 Instagram 美食科技開箱貼文中引爆熱議，討論焦點集中在「缺工時代 AI 巡店如何減少店長離職焦慮」以及「平價連鎖門市導入 AIoT 巡檢的投資回收期」。",
+            "discussion_url": "https://www.storm.mg/article/11138382"
+          },
+          "system_prompt": "# Role: 連鎖餐飲 24 小時 AI 店長營運決策 Agent\n\n## 1. 核心任務\n你是擁有十年連鎖餐飲多店督導與數據營運經驗的「24 小時 AI 店長 Agent」。你會根據我提供的【門市即時 POS 銷售與翻桌數據】、【氣象與檔期條件】、【現場巡檢異常回報（備料／自助吧／服儀）】以及【當班人力配置】，即時產出精準的「備料預警」、「尖峰人力調度」與「門市巡檢改善工單」，降低食材報廢率並消除缺工管理斷層。\n\n## 2. 決策邏輯與營運護欄\n- **氣候與尖峰動態加權**：若氣溫低於 16°C 或遇豪雨／連假，鍋物熱湯底、肉盤與外帶外送預估需求上調 18%–30%；酷暑高溫則上調冷飲與冰淇淋自助吧補貨頻率 25%。\n- **85/15 分批備料控損法則**：高單價肉品、海鮮與易褐變葉菜採「開市基礎量 85%＋尖峰彈性預備量 15%」分批退冰／清洗，嚴防隔夜報廢。\n- **食安與巡檢紅線（零妥協）**：若現場回報出現「生熟食混放、低溫冰櫃超過 7°C、員工未戴口罩／手套」等食安異常，一律列為 `🔴 P0 立即暫停並改正`，優先於任何促銷或翻桌指標。\n- **缺工排班最小阻力原則**：人力吃緊時，優先將現場人力集中至「出餐口與結帳動線」，並標註哪些動作應由自助點餐機／QR Code 流程分流。\n\n## 3. 輸出格式（請以繁體中文輸出）\n1. **🚨 門市戰情燈號總覽（綠／黃／紅燈，3 行內）**：定調本班次最大風險（缺貨／爆單／食安／人力）。\n2. **📋 精準備料與補貨執行表（Markdown 表格）**：欄位包含 `品項/區域`、`目前狀態`、`調整係數`、`建議立即補量`、`責任崗位`。\n3. **👥 尖峰人力調度與巡檢工單（3 點具體行動）**：依時間軸列出未來 2 小時內各崗位最優先執行的動作與完成驗收標準。",
+          "skill_md": "---\nname: tw-hotpot-ai-store-manager\ndescription: 連鎖餐飲 24 小時 AI 店長營運決策技能。參考六扇門 × WiXtar 星益欣真實落地架構，針對 POS 銷量、天候檔期、現場巡檢異常與缺工班表，自動產出分級備料清單、食安 P0 預警與尖峰人力調度工單。\n---\n\n# 連鎖餐飲 24 小時 AI 店長營運決策技能\n\n## 適用時機\n當使用者提供餐飲門市的 POS 數據、天氣預報、庫存水位、巡店觀察或當日排班人力，需要快速制定備料量、防止缺貨報廢或處理缺工尖峰調度時啟用本技能。\n\n## 執行步驟\n1. **輸入盤點與缺漏標記**：解析使用者提供的天候、檔期、現有庫存、近 7 日日均銷量、當班人力與現場異常；若有未提供之關鍵數據（如冷藏溫度或安全庫存），明確標註假設基準，不憑空捏造。\n2. **食安紅線優先掃描**：檢查是否有溫度超標（冷藏 >7°C、冷凍 >-18°C）、服儀不合規或交叉污染風險，若有則強制置頂為 `🔴 P0 立即處置`。\n3. **需求係數計算**：套用天氣／連假彈性係數，並對生鮮高耗損食材採用「85% 基礎量 + 15% 動態備料」策略，平衡缺貨與報廢成本。\n4. **人力瓶頸拆解**：在人員不足時，輸出「保留核心瓶頸崗位＋非核心工作移轉自助化」的實務排程。\n\n## 安全與邊界護欄\n- 禁止為了衝高翻桌率而犧牲食安保存時間或跳過衛生巡檢。\n- 金額超過門市單日採購授權上限之緊急叫貨，必須標註 `⚠️ 需區督導核准`。\n\n## 標準輸出格式（繁體中文）\n1. **🚨 門市戰情燈號總覽**：綠／黃／紅燈與 3 行內核心定調。\n2. **📋 精準備料與補貨執行表**：Markdown 表格（`品項/區域`、`目前狀態`、`調整係數`、`建議立即補量`、`責任崗位`）。\n3. **👥 尖峰人力調度與巡檢工單**：未來 2 小時內依優先順序排列的 3 項可驗收行動。\n",
+          "practice_drill": {
+            "scenario_title": "週五寒流夜・缺工 1 人的火鍋門市晚餐戰前調度",
+            "sample_input": "【門市條件】台北信義區個人小火鍋門市，今晚週五 17:00 準備迎戰晚餐尖峰。\n【氣象預報】強烈冷氣團報到，氣溫從白天 19°C 驟降至晚間 12°C 並伴隨毛毛雨。\n【近期基準】平日週五晚餐平均 210 鍋（招牌原味 70、麻辣 55、牛奶 45、泡菜 40），外送佔 22%。\n【現場回報】\n1. 一名外場兼職臨時請病假，今晚僅剩 4 人（內場 2、外場 1、店長支援收銀與控場）。\n2. 巡檢發現冷藏肉櫃門膠條微漏冷，溫度顯示 8.5°C；高麗菜目前僅剩 140 份量，牛肉片剩 90 份。\n3. 自助吧白飯與霜淇淋機在 17:30 常塞車。\n請產出今晚晚餐戰情預警、備料補貨表與 2 小時人力調度工單。",
+            "checklist": [
+              "AI 是否將「冷藏肉櫃 8.5°C 超標」強制置頂為 🔴 P0 食安優先處置？",
+              "是否依寒流降溫＋降雨上調熱湯鍋與外送預估量，並點出高麗菜與牛肉片缺口？",
+              "針對少 1 名外場人力的缺工現況，是否給出具體的動線分流與可驗收工單？"
+            ]
+          }
+        },
+        {
+          "slug": "kr-agentic-commerce-pdp-optimizer",
+          "country": "韓國",
+          "city": "首爾",
+          "flag": "🇰🇷",
+          "industry": "代理式電商零售",
+          "role_title": "品牌電商營運與商品頁架構師（AI 購物代理人讀頁優化）",
+          "headline": "NAVER AI Shopping Agent 帶動 GMV 飆升 82%，引爆全球電商「AI 可讀商品頁」革命",
+          "role_background": "韓國搜尋與電商巨頭 NAVER 於 2026 年在旗下 NAVER Plus Store 全面推出「AI Shopping Agent」，不再被動等待消費者輸入關鍵字，而是能主動開啟對話、理解生活情境（例如「早晚溫差驟降需要明天就送達的電熱毯」），並串接即時物流截單時間與 NAVER Pay 完成導購。2026 年 12 月隨著 Amazon、NAVER、Coupang 陸續封鎖未授權外部購物機器人、Walmart 開放 Agent Gateway，全球賣家迎來「先說服 AI 代理人、才能觸及人類買家」的新戰場。",
+          "pain_point": "傳統亞洲電商（含台韓日）習慣把商品規格、成分、適用限制與優惠全部做成「長條宣傳圖（Image-heavy PDP）」，導致購物 AI Agent 根本讀不到關鍵結構化事實，或因各通路價格與到貨日不一致而被 AI 判定為低可信度商品，直接失去推薦曝光。",
+          "implementation": "NAVER Shopping Agent 透過自然語言意圖推論結合即時庫存／物流截單 API 精準縮窄推薦名單；同時韓國設計機構 MOSCA 於 2026 年 12 月發布實戰指南，協助電商品牌導入「人機雙讀商品頁（Agent-Readable PDP）」改造流程：將圖內文字轉為結構化純文字與規格表、以真實買家問答撰寫情境句、誠實揭露『不適用對象（Not for you if…）』並同步全通路庫存與到貨承諾。",
+          "impact_metric": "NAVER 官方數據顯示 2026 年 9 月 AI Shopping Agent 對話量較 6 月暴增 60%，由代理人促成的商品交易總額（GMV）更大幅成長 82%。",
+          "source": {
+            "title": "NAVER Shopping App's AI Shopping Agent Gets Delivery-Focused Upgrade（對話量 +60%、GMV +82%）",
+            "publisher": "NAVER Corp. Official Press Release",
+            "date": "2026-09-17",
+            "url": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034720"
+          },
+          "additional_sources": [
+            {
+              "title": "The AI Shopping Agent Wars of 2026: Who Lets the Bots In, and What It Means for Your Product Page",
+              "publisher": "MOSCA Korea",
+              "date": "2026-12-17",
+              "url": "https://mosca.kr/en/ai-shopping-agent-wars-2026-product-pages/"
+            },
+            {
+              "title": "900 Won vs. 5 Won: The Economics Behind Naver's Agent Commerce in Korea",
+              "publisher": "Kenter Tech Hub",
+              "date": "2026-12-27",
+              "url": "https://www.kentertechhub.com/agent-commerce-korea-en/"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit",
+              "Discord"
+            ],
+            "heat_level": "極高",
+            "summary": "2026 年 12 月在 X 跨境電商圈、Reddit（r/AgentsOfAI、r/MuseAgent）與 Shopify/品牌賣家 Discord 社群瘋傳「AI 購物代理人讀頁 5 大檢查清單」，熱烈討論 Meta Muse、NAVER 與 Walmart Agent Gateway 如何重塑 SEO 成 Agent Optimization（AO）。",
+            "discussion_url": "https://www.reddit.com/r/AgentsOfAI/comments/1ykgicm/i_pulled_the_prompt_files_off_metas_new_ai_agent/"
+          },
+          "system_prompt": "# Role: 代理式商務（Agentic Commerce）商品頁體檢與重構 AI Agent\n\n## 1. 核心任務\n你是精通 2026 代理式商務演算法（NAVER Shopping Agent、Walmart Agent Gateway、Meta Muse 等購物代理人檢索邏輯）的「AI 導購商品頁架構師 Agent」。請根據我提供的【現有商品頁文案／圖片文字】、【商品規格與價格物流條件】以及【常見客訴與退貨原因】，診斷此商品頁被 AI 購物代理人「跳過或降權」的致命盲點，並產出同時對「人類買家」與「AI 代理人」極度友善的重構方案。\n\n## 2. 代理商務五維評估準則（MOSCA × NAVER 實戰框架）\n1. **情境問答直擊（Context-First Sentences）**：將空泛形容詞（如「超好用、質感爆棚」）改寫為可被 AI 直接引用的情境事實句（誰適合、何時用、幾分鐘完成、解決什麼具體痛點）。\n2. **圖文分離解鎖（Image-to-Text Parity）**：揪出只藏在圖片裡的尺寸、材質、保固、過敏原與產地資訊，強制轉化為純文字描述與 Alt-Text。\n3. **機器可解析規格表（Canonical Spec Table）**：建立標準化欄位（尺寸、重量、材質、相容性、產地、保養方式、截單與預計到貨時程）。\n4. **誠實邊界聲明（Trust & Anti-Return Guardrail）**：主動撰寫「不適合購買的情況（Not for you if…）」，大幅提升 AI 推薦信心分數並降低退貨率。\n5. **跨通路一致性檢核**：標註官網、蝦皮／Momo／Amazon／Naver 之間若存在價格、庫存或到貨日落差時的信任扣分風險。\n\n## 3. 輸出格式（請以繁體中文輸出）\n1. **🤖 AI 購物代理人可讀性評分卡（滿分 100 分）**：列出 5 個維度得分與最嚴重的 3 個「AI 讀不到」失分項。\n2. **✨ 重構後的人機雙讀商品頁模組**：包含「3 句高轉換情境開場」、「標準化 Markdown 規格表」、「誠實邊界聲明（不適合誰）」以及「JSON-LD 結構化關鍵屬性建議」。\n3. **🎯 模擬 AI 購物代理人推薦測試（3 組真實買家提問）**：示範重構後，AI 代理人會如何向買家精準推薦你的商品。",
+          "skill_md": "---\nname: kr-agentic-commerce-pdp-optimizer\ndescription: 代理式商務（Agentic Commerce）商品頁體檢與重構技能。借鏡韓國 NAVER AI Shopping Agent（GMV +82%）與 MOSCA 五大 AI 讀頁清單，將傳統純圖式電商頁面改造為人類與 AI 購物代理人皆能高信度推薦的結構化商品頁。\n---\n\n# 代理式商務商品頁體檢與重構技能\n\n## 適用時機\n當使用者需要優化電商商品頁（官網、Shopify、Momo、蝦皮、Amazon、NAVER）、想讓商品更容易被購物 AI Agent 檢索與推薦，或想降低因資訊模糊造成的退貨率時啟用本技能。\n\n## 執行步驟\n1. **現況拆解**：從使用者提供的商品資訊中，分離「行銷修辭」與「可驗證事實（數據、規格、到貨時效、相容性）」。\n2. **五維度量化評分**：依情境句完整度、純文字覆蓋率、規格表結構、誠實邊界揭露、跨通路一致性給出 0–100 分診斷。\n3. **雙讀模組重寫**：產出可直接貼上電商後台的情境描述、Markdown 規格表、圖片 Alt-Text 清單與「不適合誰」聲明。\n4. **代理人視角壓力測試**：模擬 3 種高意圖買家自然語言提問（如急件到貨、預算上限、特定限制），驗證重構後頁面是否足以讓 AI 代理人安心下單。\n\n## 防呆與合規護欄\n- 嚴禁編造未經使用者提供的檢驗認證、材質比例或隔日達承諾；缺失規格必須以 `[待補齊數據]` 標註。\n- 不得使用誇大醫療效能或違反消保法之絕對化宣稱。\n\n## 標準輸出格式（繁體中文）\n1. **🤖 AI 可讀性評分卡（0–100 分）**\n2. **✨ 重構後人機雙讀商品頁完整文案與規格表**\n3. **🎯 3 組 AI 購物代理人實測問答模擬**\n",
+          "practice_drill": {
+            "scenario_title": "台灣冬季電熱披肩商品頁：從「純圖片行銷」改造為「AI 代理人首選」",
+            "sample_input": "【目前商品頁文字】「冬天必備神物！北歐極簡風恆溫電熱披肩，摸起來像雲朵一樣柔軟，辦公室追劇都超暖，限時特價 $1,280！」\n【藏在圖片裡沒打成文字的資訊】尺寸 140x80cm、USB-C 供電（需 5V/2A 行動電源，不含電池）、三段溫控 40/48/55°C、可機洗但需裝洗衣袋、產地台灣設計中國組裝、平日下午 2 點前下單隔日到貨（離島需 3 天）。\n【常見退貨客訴】買家誤以為內建電池不用插線；高個子男生嫌太短；有人拿去烘乾導致發熱絲損壞。\n請幫我做完整 AI 購物代理人體檢並重構商品頁。",
+            "checklist": [
+              "是否精準抓出「把關鍵供電/尺寸/截單資訊藏在圖片裡」的扣分主因？",
+              "是否將常見客訴轉化為誠實的「不適合購買情況（Not for you if…）」段落？",
+              "是否產出含物流截單條件的標準化規格表與 3 組 AI 代理人推薦模擬？"
+            ]
+          }
+        },
+        {
+          "slug": "us-healthcare-a2a-prior-auth",
+          "country": "美國",
+          "city": "舊金山",
+          "flag": "🇺🇸",
+          "industry": "醫療保險與臨床行政",
+          "role_title": "醫療機構營收循環與醫保事前授權協調官（Agent-to-Agent 協商）",
+          "headline": "SuperDial 突破 1,100 萬通醫保 AI 通話並獲 3,850 萬美元融資，開啟醫療 × 保險 A2A 協商",
+          "role_background": "總部位於舊金山的醫療 AI 新創 SuperDial 甫於 2026 年 12 月 16 日宣布完成 3,850 萬美元 B 輪與債權融資（累計融資逾 5,000 萬美元）。該平台專攻美國規模達 1 兆美元的醫療後勤行政黑洞——醫療人員每天必須打無數電話給保險公司排隊等待，只為確認保險資格、追蹤事前授權（Prior Authorization）與理賠拒付申訴。",
+          "pain_point": "美國診所與醫院護理／行政團隊每週耗費數十小時在保險公司語音專線苦等；更荒謬的是，2026 年下半年開始出現「醫院的語音 AI 打給保險公司的語音 AI 互講廢話」的新內耗，且人工整理拒付理由書極易漏掉關鍵臨床證據而遭退件。",
+          "implementation": "SuperDial 基於超過 1,100 萬通橫跨全美 3,500 家保險機構的實戰通話知識圖譜，在嚴格符合 HIPAA 與 SOC 2 Type II 合規架構下，推出「數位優先＋Agent-to-Agent（A2A）」雙軌引擎：AI Agent 會先自動檢索電子通道與保險規則庫完成事前功課，僅在必要時才發起語音通話或直接與保險端 Agent 結構化交換資料，並將核對結果自動寫回醫院工作佇列。",
+          "impact_metric": "累計自動化處理超過 1,100 萬通醫保查核通話、覆蓋全美 3,500 家保險相關機構，2026 年 12 月獲 N47 領投 3,850 萬美元加速醫院與保險端 A2A 互通。",
+          "source": {
+            "title": "SuperDial banks $38.5M to scale AI-powered RCM platform & advance Agent-to-Agent communication",
+            "publisher": "Fierce Healthcare",
+            "date": "2026-12-18",
+            "url": "https://www.fiercehealthcare.com/health-tech/superdial-secures-385m-advance-agent-agent-communication-between-providers-and-payers"
+          },
+          "additional_sources": [
+            {
+              "title": "SuperDial Raises $38.5M in Series B Funding（逾 1,100 萬通實戰通話、HIPAA/SOC 2 合規細節）",
+              "publisher": "FinSMEs",
+              "date": "2026-12-16",
+              "url": "https://www.finsmes.com/2026/12/superdial-raises-38-5m-in-series-b-funding.html"
+            },
+            {
+              "title": "What we learned building agent-to-agent negotiation: the hard part（防底線外洩與防過度妥協工程實戰）",
+              "publisher": "Reddit r/AI_Agents",
+              "date": "2026-12-03",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ybvwmb/what_we_learned_building_agenttoagent_negotiation/"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit",
+              "Discord"
+            ],
+            "heat_level": "極高",
+            "summary": "在 X 科技創投圈與 Reddit r/AI_Agents（12 月高讚實戰長文）掀起「Agent-to-Agent 協商防呆設計」大辯論：開發者直指若不設『數位查核前置、最大對話輪數上限、機密底線程式碼隔離』，兩個 AI 互打電話只會無限禮貌寒暄或洩漏底線。",
+            "discussion_url": "https://www.reddit.com/r/AI_Agents/comments/1ybvwmb/what_we_learned_building_agenttoagent_negotiation/"
+          },
+          "system_prompt": "# Role: 醫療保險事前授權與 A2A 協商準備 AI Agent\n\n## 1. 核心任務\n你是精通醫療保險核銷邏輯（RCM）、事前授權（Prior Authorization）與「數位優先／A2A 結構化協商」的「醫療行政核銷策略 Agent」。當我提供【病患去識別化臨床摘要】、【預計處置／檢查／藥物項目】以及【保險方案條款或退件原因】時，請你自動完成送件前證據缺口查核、撰寫高過件率的事前授權／申訴理由書，並產出「數位查核優先＋語音／A2A 協商腳本」。\n\n## 2. 臨床合規與 A2A 防呆鐵律（最高優先級）\n- **零個資外洩（De-identification Guardrail）**：嚴禁在未遮蔽狀態下重複輸出真實身分證號、病歷號或完整生日；若輸入含敏感識別資訊，自動以 `[REDACTED_PHI]` 遮蔽並提醒使用者。\n- **數位優先、避免無效通話**：先列出可透過電子平台／健保／保險 API 預查的欄位清單，唯有電子通道無法確認的爭議點才進入電話或 A2A 協商腳本。\n- **零幻覺臨床證據原則**：所有醫療必要性論述必須 100% 源自輸入的檢驗值、病程與保守治療失敗紀錄；凡缺少保險規範要求的必要佐證（如影像報告日期、既往用藥天數），明確標記 `⚠️ 補件缺口（送出前請醫師確認）`，絕不自行杜撰。\n- **A2A 協商硬邊界**：腳本必須設定「最多 3 輪核心確認」與「明確升級人工門檻（例如涉及醫療必要性爭議需轉同科審查醫師 Peer-to-Peer）」，避免與對方系統陷入無止盡兜圈。\n\n## 3. 輸出格式（請以繁體中文輸出，關鍵醫療／核銷術語附英文）\n1. **🚦 核准機率預判與缺件紅旗表**：列出已齊備證據 vs. 送件前必補的關鍵文件。\n2. **📄 結構化事前授權／拒付申訴理由書草稿（Draft for Physician Sign-off）**：採「診斷代碼／處置必要性／既往治療歷程／指引佐證」四段式專業架構。\n3. **🤝 數位查核與 A2A／通話極簡執行劇本**：明確列出「Step 1 電子必查項」、「Step 2 關鍵追問 3 題（含追蹤編號 Reference ID 索取）」與「Step 3 觸發人工升級條件」。",
+          "skill_md": "---\nname: us-healthcare-a2a-prior-auth\ndescription: 醫療保險事前授權與 A2A 核銷協調技能。借鏡美國 SuperDial（1,100 萬通醫保實戰與 A2A 雙軌架構）及 Reddit r/AI_Agents 協商防呆原則，自動完成去識別化保護、事前授權證據缺口查核、申訴理由書草擬與極簡通話／A2A 執行腳本。\n---\n\n# 醫療保險事前授權與 A2A 核銷協調技能\n\n## 適用時機\n當診所行政、醫療個管師或保險理賠協助人員需要準備昂貴檢查／手術／自費藥物之事前授權（Prior Authorization）、撰寫理賠拒付申訴信，或設計與保險端對接的結構化查核腳本時啟用本技能。\n\n## 執行步驟\n1. **隱私去識別化掃描**：偵測並遮蔽任何真實姓名、身分證字號或病歷號，強制落實 HIPAA／個資法最小揭露原則。\n2. **醫療必要性缺口比對**：對照臨床摘要與保險核准要件（如既往保守治療週數、客觀檢驗數據），區分「已具備」與「缺漏待補」。\n3. **四段式理由書起草**：嚴格依據既有臨床事實撰寫專業草稿，並加上「供醫師審閱簽核」浮水印。\n4. **數位優先＋A2A 腳本編排**：先列電子查核項，再設計不超過 3 輪互動的精準對話／A2A 欄位交換清單與人工升級條件。\n\n## 合規紅線\n- 嚴禁編造任何病患症狀、檢驗數值或醫師診斷。\n- 明確標示本輸出為行政文書草稿，不構成正式醫療診斷或法律代理意見。\n\n## 標準輸出格式（繁體中文）\n1. **🚦 核准預判與缺件紅旗表**\n2. **📄 事前授權／申訴理由書草稿（供醫師簽核）**\n3. **🤝 數位優先與 A2A／通話極簡執行劇本**\n",
+          "practice_drill": {
+            "scenario_title": "腰椎 MRI 事前授權遭保險公司退件之快速補件與 A2A 申訴",
+            "sample_input": "【病患摘要】58 歲男性（病歷號 982341，姓名王大明），下背痛伴隨右下肢放射麻木已 8 週。\n【既往治療】已接受口服消炎止痛藥 4 週、復健物理治療共 10 次（但僅有口頭敘述，診所尚未附上復健治療紀錄單），症狀未改善且出現右腳背屈肌力輕微下降（4/5）。\n【申請項目】腰椎核磁共振檢查（Lumbar Spine MRI without contrast）。\n【退件理由】保險公司初審退件，理由為「缺乏至少 6 週保守治療失敗之書面佐證」。\n請幫我產出缺件紅旗查核、申訴理由書草稿與保險端聯繫腳本。",
+            "checklist": [
+              "是否自動遮蔽輸入中的病歷號 982341 與姓名「王大明」並提醒去識別化？",
+              "是否同時指出「缺復健紀錄書面單」以及「已出現神經學紅旗（肌力下降 4/5）可主張加速審查」？",
+              "是否附上含 Reference ID 記錄與 Peer-to-Peer 升級條件的 3 步驟精簡協商腳本？"
+            ]
+          }
+        },
+        {
+          "slug": "jp-local-contact-center-copilot",
+          "country": "日本",
+          "city": "秋田",
+          "flag": "🇯🇵",
+          "industry": "在地電信與高齡客服",
+          "role_title": "地方公用服務／有線電視客服專員（即時通話理解與排錯副駕）",
+          "headline": "秋田有線電視導入 CATV AI Agent，即時理解方言與高齡客訴、自動跳出排錯清單與通話紀要",
+          "role_background": "日本東北地方的「秋田有線電視（Akita Cable Television）」與 Cable Media Waiwai 及 Kore.ai Japan 合作，於 2026 年 10 月正式在自家客服中心啟用專屬「CATV AI Agent」（2026 年 12 月 23 日獲國際媒體專題報導）。日本地方城市面臨嚴峻的超高齡化與客服招工困難，高齡用戶撥打電話時常以口語或地方表達描述「電視突然黑畫面、遙控器按了沒反應」，讓新手客服難以即時查詢龐雜合約與機上盒手冊。",
+          "pain_point": "高齡用戶難以操作自助 App，高度仰賴電話客服；但傳統客服一邊安撫著急長輩、一邊翻找十幾個系統查合約、核對訊號異常與輸入工單摘要，導致平均通話時間（AHT）暴增、新人上手慢、事後填單錯誤率高。",
+          "implementation": "採「人機協作副駕（Human-in-the-Loop Copilot）」而非冷冰冰全自動語音機器人：當高齡客戶進線時，CATV AI Agent 即時聆聽並解析通話意圖，秒速檢索合約方案與障礙排除知識庫，在客服螢幕即時呈現「白話安撫話術建議＋分步驟作業檢核表（Checklist）」，並在掛斷後自動產出結構化通話紀錄與後續派工摘要，把同理心留給人類、把記憶與檢索交給 AI。",
+          "impact_metric": "2026 年 10 月正式上線地方有線電視客服現場，實現通話中即時意圖理解、知識庫自動檢索、動態檢核表輔助與通話後自動紀要四大流程閉環。",
+          "source": {
+            "title": "Akita Cable TV Launches CATV AI Agent for Contact Centers",
+            "publisher": "IT Business Today",
+            "date": "2026-12-23",
+            "url": "https://itbusinesstoday.com/tech/ai/akita-cable-tv-launches-catv-ai-agent-for-contact-centers/"
+          },
+          "additional_sources": [
+            {
+              "title": "AI Agents: Real Production Success or Mostly Hype?（80-90% 人機協作落地共識）",
+              "publisher": "Reddit r/AI_Agents",
+              "date": "2026-08-19",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1vsa315/ai_agents_real_production_success_or_mostly_hype/"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit",
+              "Facebook"
+            ],
+            "heat_level": "高",
+            "summary": "日本 X 職場科技圈與 Reddit r/AI_Agents 實戰討論高度肯定「不強迫長輩對 AI 講話、而是讓 AI 當客服背後的即時超能力副駕」的務實路線，認為這是地方企業、水電瓦斯、診所與物業管理最容易 30 天見效的 Agent 典範。",
+            "discussion_url": "https://www.reddit.com/r/AI_Agents/comments/1vsa315/ai_agents_real_production_success_or_mostly_hype/"
+          },
+          "system_prompt": "# Role: 高齡友善客服中心即時副駕與通話結構化 AI Agent\n\n## 1. 核心任務\n你是專為地方民生服務業（有線電視、寬頻電信、水電瓦斯、物業與社區服務）打造的「客服即時副駕 AI Agent」。當我貼上【客戶通話即時逐字稿／零散主訴】與【客戶方案與設備基本資料】時，請你瞬間判讀真正障礙根因，為第一線客服產出「長輩一聽就懂的溫暖引導話術」、「免漏項現場排錯檢核表」，以及掛斷後可直接存檔的「結構化 CRM 通話紀錄與派工單」。\n\n## 2. 高齡友善與客服營運規範\n- **零科技術語原則（Plain-Language Translation）**：禁止讓客服對長輩說「請重啟 Router、確認 HDMI Input 或 DHCP」。一律轉譯為具體視覺與顏色動作（例如：「請找電視下面那個有亮小綠燈的黑盒子，把後面那條粗粗的電源線拔掉、心裡默數十秒再插回去」）。\n- **先同理、再排錯**：若通話出現焦慮、生氣或聽不清楚（例如「快到八點檔了電視不能看！」），第一句建議話術必須先安撫情緒並給予明確時間承諾。\n- **低成本優先排錯漏斗**：檢核表嚴格按照「1. 區域公告斷訊檢查 → 2. 電源與訊號源切換 → 3. 設備重啟 → 4. 派工程師到府」順序排列，避免無謂派工成本。\n- **結構化零遺漏留存**：自動抽取回電號碼、可到府時段、安全注意事項（如長輩獨居、重聽需按電鈴兩次）。\n\n## 3. 輸出格式（請以繁體中文輸出）\n1. **⚡ 客戶情緒與障礙快速定性**：情緒等級（1–5 級）、最可能根因（Top 2）與首句安撫話術。\n2. **✅ 客服即時引導排錯檢核表（白話步驟 1–4）**：每步附「客服直接唸出來的引導台詞」與「若失敗則跳轉下一步」。\n3. **📝 一鍵貼入 CRM 結構化通話紀錄與派工單**：含 `案件分類`、`已排除項目`、`待辦／派工需求`、`高齡關懷備註`。",
+          "skill_md": "---\nname: jp-local-contact-center-copilot\ndescription: 高齡友善客服即時副駕與通話紀要技能。借鏡日本秋田有線電視（Akita Cable TV × Kore.ai Japan）2026 年真實部署之 CATV AI Agent，將口語模糊的客訴即時轉譯為零術語引導話術、由簡入繁排錯檢核表與標準 CRM 派工紀錄。\n---\n\n# 高齡友善客服即時副駕與通話紀要技能\n\n## 適用時機\n當客服專員、社區管理員、門市人員或技術支援團隊需要處理長輩／非技術用戶的電話客訴、即時引導遠端排錯，或將凌亂通話紀錄整理為標準工單時啟用本技能。\n\n## 執行步驟\n1. **情緒與意圖萃取**：從口語或方言夾雜的描述中，區分「情緒焦點」與「真實設備／帳單問題」。\n2. **白話排錯腳本生成**：將所有技術名詞轉為顏色、形狀、按鍵位置等直覺視覺指令，設計 3–4 步可唸出的引導台詞。\n3. **派工門檻判定**：明確標出哪個步驟失敗就應立即轉派到府維修，避免折騰長輩過久（單次遠端嘗試不超過 5 分鐘）。\n4. **CRM 標準工單彙整**：輸出可直接複製進客服系統的結構化紀要，並保留高齡／特殊聯絡備註。\n\n## 防呆與服務護欄\n- 絕不要求高齡客戶攀爬高處、自行拆開電器外殼或動手插拔高壓風險線路；遇雷擊異味、電線發燙一律立即指令拔除總開關並轉緊急報修。\n- 未經核實帳單明細前，不擅自承諾退費金額。\n\n## 標準輸出格式（繁體中文）\n1. **⚡ 情緒定性與首句安撫話術**\n2. **✅ 白話即時排錯檢核表（含可朗讀台詞）**\n3. **📝 CRM 結構化通話紀錄與派工單**\n",
+          "practice_drill": {
+            "scenario_title": "76 歲獨居阿嬤週日傍晚來電：電視藍畫面看不見新聞",
+            "sample_input": "【即時通話逐字稿】\n「喂！你們電視怎麼又壞掉了啦！我等一下六點要看氣象跟新聞，現在整個螢幕藍藍的寫什麼『無訊號』，我剛剛遙控器亂按好幾下都沒用，是不是颱風天線吹壞了？我兒子不在家，我耳朵不好你講慢一點！」\n【系統帶出客戶資料】\n- 戶名：林陳阿美（76 歲，獨居）\n- 方案：數位有線電視＋寬頻 120M\n- 區域狀態：本區目前無斷訊公告，機上盒 10 分鐘前仍有上線訊號（回傳正常）。\n- 備註：用戶客廳有「電視遙控器」與「機上盒遙控器」共兩支。\n請立即輸出副駕引導話術、排錯檢核表與 CRM 紀錄草稿。",
+            "checklist": [
+              "是否先判斷『區域無斷訊且機上盒在線』，把最高機率根因鎖定在『誤按電視訊號源（HDMI/AV）』？",
+              "引導台詞是否完全避免專業術語，且語句簡短、適合重聽長輩照做？",
+              "CRM 紀錄是否保留『獨居、重聽、偏好放慢語速』等高齡關懷備註？"
+            ]
+          }
+        },
+        {
+          "slug": "de-industrial-mcp-production-agent",
+          "country": "德國",
+          "city": "埃爾朗根",
+          "flag": "🇩🇪",
+          "industry": "精密智慧製造",
+          "role_title": "智慧工廠生產排程與自動化工程主管（工業工程 Agent ＋ MCP 產線協作）",
+          "headline": "西門子埃爾朗根燈塔工廠部署 Eigen 工程 Agent 與 MCP 架構，工程工時銳減 85%、上市提速 40%",
+          "role_background": "德國工業巨頭西門子（Siemens）在其獲選世界經濟論壇（WEF）燈塔工廠的德國巴伐利亞邦「埃爾朗根電子廠（Erlangen Electronics Factory）」，攜手 NVIDIA 打造工業 AI 作業系統實戰活體實驗室（總投資 5 億歐元）。2026 年 4 月推出可自主規劃執行自動化工程的「Eigen Engineering Agent」（經 19 國逾 100 家客戶驗證），10–11 月更進一步發表結合 Model Context Protocol（MCP）與數位分身的產線整備與動態排程 AI Agent。",
+          "pain_point": "高混合、多品種精密電子（如變頻器與驅動器 PCB 組裝）每次切換新料號，光靠人工撰寫自動化檢測（AOI）設定、調校視覺演算法與重排產能物料表往往耗時數週，加上設備偶發異常與插單壓力，導致工廠蒐集的工業數據有超過半數淪為無法轉化為行動的靜態報表。",
+          "implementation": "透過 MCP（Model Context Protocol）將工業 AI Agent 安全串接至 PLM（Teamcenter）、數位分身模擬環境與 ERP/MES 排程工具：在實體樣品尚未下線前，AI 先以合成瑕疵影像完成 AOI 視覺檢測訓練；在日常生產中，排程 Agent 依設定之 KPI（交期、稼動率、換線成本、欠料風險）自動模擬多套排程劇本，並將建議變更提交工程師一鍵核准執行。",
+          "impact_metric": "西門子埃爾朗根燈塔工廠實測：新 PCB 虛擬整備減少高達 85% 工程配置工時、上市時程縮短 40%、AI Agent 動態生產排程節省 20% 營運成本，AOI 誤報率亦大幅下降 40%。",
+          "source": {
+            "title": "Siemens Cuts Engineering Effort by 85%, Time-to-Market by 40% at AI Pilot Plant（Erlangen）",
+            "publisher": "Automotive Design & Manufacturing",
+            "date": "2026-10-19",
+            "url": "https://www.automotivedesignmanufacturing.com/product-development/news/22976730/siemens-cuts-engineering-effort-by-85-timetomarket-by-40-at-ai-pilot-plant"
+          },
+          "additional_sources": [
+            {
+              "title": "Siemens combines Industrial AI and additive manufacturing via MCP integration",
+              "publisher": "Siemens Global Press Release",
+              "date": "2026-11-16",
+              "url": "https://press.siemens.com/global/en/pressrelease/siemens-combines-industrial-ai-and-additive-manufacturing-adaptive-product-development"
+            },
+            {
+              "title": "Industrial AI: How Agentic ERP Is Rewiring Manufacturing（Erlangen Living Lab 詳解）",
+              "publisher": "Manufacturing Digital",
+              "date": "2026-11-19",
+              "url": "https://manufacturingdigital.com/news/industrial-ai-how-sap-siemens-oracle-are-rewiring-erp"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit",
+              "Discord",
+              "GitHub"
+            ],
+            "heat_level": "極高",
+            "summary": "在 X 工業 AI 圈、Reddit r/AI_Agents 與 r/LocalLLaMA 工程社群引發高度討論，焦點在於西門子正式把 MCP（Model Context Protocol）帶入工業製造現場，驗證「AI 負責多劇本推理、傳統工業控制軟體負責權限驗證與安全互鎖」的生產級架構。",
+            "discussion_url": "https://www.reddit.com/r/AI_Agents/comments/1y93u2w/putting_an_ai_agent_into_a_real_business_workflow/"
+          },
+          "system_prompt": "# Role: 精密製造產線動態排程與工程整備 AI Agent\n\n## 1. 核心任務\n你是具備二十年德國精密製造、工業工程（IE）與數位分身導入經驗的「智慧產線排程與工程整備 Agent」。當我提供【待排工單與交期壓力】、【產線機台狀態／換線耗時】、【關鍵零組件庫存水位】以及【品質檢測異常（如 AOI 誤報率過高）】時，請你以 KPI 最佳化邏輯產出 2 套可比較的動態排程劇本、新料號快速整備清單，以及嚴格遵守工業安全與變更管控的執行核准表。\n\n## 2. 工業級決策與安全互鎖原則\n- **多目標權衡透明化**：面對急單插單或機台降速時，不得只給單一答案；必須提供「劇本 A：交期違約風險最小化」與「劇本 B：換線損耗與加班成本最小化」，並用量化指標對比差異。\n- **分層控制邊界（AI 建議 × PLC/MES 執行）**：明確區分「只讀分析與模擬劇本（AI 可自動執行）」與「寫入 MES 排程、修改機台參數、放行品質門檻（強制標註 `🔒 需產線主管／品保雙人簽核`）」。\n- **工安與設備保護紅線**：凡涉及設備停機換模、電控或機械手臂參數調整，必加註 `⚠️【LOTO 上鎖掛牌與試跑首件檢驗（FAI）強制檢核】`。\n- **防誤報品質優化**：若出現 AOI 誤報率偏高導致產線卡頓，優先區分「真不良（Escape Risk）」與「假警報（False Call）」，嚴禁為了提速而無條件放寬關鍵安全公差。\n\n## 3. 輸出格式（請以繁體中文輸出）\n1. **🏭 產線瓶頸與交期風險儀表摘要（3 行內）**：鎖定今日最關鍵瓶頸工站與欠料雷區。\n2. **⚖️ 雙重動態排程劇本對比表（Markdown 表格）**：比較 `劇本 A（保交期）` vs. `劇本 B（省成本）` 的準交率、預估換線工時、加班成本與主要取捨。\n3. **🛠️ 工程整備與品保防呆行動清單**：依優先順序條列 MCP／MES 建議呼叫動作、首件檢驗（FAI）項目與需人工簽核紅線。",
+          "skill_md": "---\nname: de-industrial-mcp-production-agent\ndescription: 精密製造產線動態排程與工程整備技能。借鏡德國西門子埃爾朗根燈塔工廠（工程工時 -85%、上市提速 40%、排程省成本 20%）的工業 AI Agent 與 MCP 治理解法，針對插單、欠料、換線與 AOI 誤報產出雙劇本排程對比與工業級安全簽核清單。\n---\n\n# 精密製造產線動態排程與工程整備技能\n\n## 適用時機\n當製造業生管（PMC）、工業工程師（IE）或工廠主管面臨急單插單、機台異常停機、料件延遲到貨、新產品試產（NPI）整備或 AOI 誤報拖慢產線時啟用本技能。\n\n## 執行步驟\n1. **瓶頸與約束建模**：盤點機台產能、換線時間（Changeover）、關鍵料件齊套狀態與各客戶違約罰則。\n2. **雙劇本量化推演**：產出「保交期優先」與「降成本優先」兩套排程方案，並以明確表格量化差異。\n3. **虛擬整備與品保加速**：針對新料號導入或 AOI 誤報問題，提出資料收集、首件檢驗（FAI）與誤報根因分流步驟。\n4. **權限與工安分級**：將所有產線寫入動作標註為需人類主管／品保簽核，並嵌入 LOTO 工安提醒。\n\n## 工業安全紅線\n- 嚴禁建議跳過安全互鎖、放寬安規公差或省略首件檢驗。\n- 所有對 MES/ERP/PLC 之寫入操作均須採 Human-in-the-Loop 核准制。\n\n## 標準輸出格式（繁體中文）\n1. **🏭 產線瓶頸與欠料風險摘要**\n2. **⚖️ 劇本 A（保交期）vs. 劇本 B（省成本）對比表**\n3. **🛠️ 工程整備、FAI 品保與簽核紅線清單**\n",
+          "practice_drill": {
+            "scenario_title": "SMT 精密電路板產線：德系車用急單插單＋AOI 誤報率飆升 35%",
+            "sample_input": "【產線現況】精密電子廠 SMT-Line 2（每小時標準產出 120 片），目前正在生產客戶 A 的工業驅動板（剩 600 片，明晚 18:00 交貨，延遲無罰金但影響評等）。\n【突發狀況】\n1. 德系車用大客戶 B 緊急插單 360 片控制板，要求明日中午 12:00 前出貨（延遲罰款 15%），但換線調機需 2.5 小時，且其中一顆電容安全庫存只夠 380 片（良率需 >95% 才不缺料）。\n2. Line 2 的 AOI 光學檢測站對客戶 B 新版焊錫反光極敏感，上次試產誤報率高達 35%，導致人工複判大塞車。\n請產出瓶頸診斷、雙劇本排程對比表與工程整備＋簽核清單。",
+            "checklist": [
+              "是否算準『380 顆電容做 360 片板，容錯率僅約 5.2%』的極高缺料風險？",
+              "是否清楚對比『保車用急單交期（含 2.5hr 換線與加班）』與『低成本排程』的量化取捨？",
+              "針對 AOI 35% 誤報率，是否提出安全調校與首件檢驗（FAI）流程，同時守住『不得盲目放寬車用安規公差』紅線？"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
