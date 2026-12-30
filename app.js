@@ -7,7 +7,7 @@
 
   const state = {
     data: null,
-    activeDate: null, // YYYY-MM-DD or "ALL"
+    activeEditionId: null, // edition.id or "ALL"
     search: "",
     industry: "all",
     platform: "all",
@@ -15,6 +15,21 @@
     activeTabBySlug: {},
     practice: loadPractice(),
   };
+
+  function getEditionId(ed) {
+    return ed.id || ed.date;
+  }
+
+  function getSlotMeta(ed) {
+    const slot = (ed.slot || "am").toLowerCase();
+    const isPm = slot === "pm";
+    return {
+      slot,
+      time: ed.publish_time || (isPm ? "15:00" : "08:00"),
+      shortLabel: isPm ? "午後" : "晨間",
+      fullLabel: isPm ? "午後版" : "晨間版",
+    };
+  }
 
   function loadPractice() {
     try {
@@ -109,16 +124,24 @@
     if (!state.data) return [];
     const list = [];
     for (const ed of state.data.editions) {
+      const edId = getEditionId(ed);
+      const meta = getSlotMeta(ed);
       for (const c of ed.cases) {
-        list.push({ ...c, editionDate: ed.date, editionTitle: ed.title });
+        list.push({
+          ...c,
+          editionId: edId,
+          editionDate: ed.date,
+          editionSlotLabel: `${ed.date} ${meta.time} ${meta.shortLabel}`,
+          editionTitle: ed.title,
+        });
       }
     }
     return list;
   }
 
   function getCurrentEdition() {
-    if (!state.data || state.activeDate === "ALL") return null;
-    return state.data.editions.find((e) => e.date === state.activeDate) || state.data.editions[0];
+    if (!state.data || state.activeEditionId === "ALL") return null;
+    return state.data.editions.find((e) => getEditionId(e) === state.activeEditionId) || state.data.editions[0];
   }
 
   function updateStats() {
@@ -146,22 +169,26 @@
   function renderEditionRail() {
     const rail = document.getElementById("edition-rail");
     const buttons = state.data.editions.map((ed, idx) => {
-      const label = idx === 0 ? `${ed.date}（最新）` : ed.date;
-      const active = state.activeDate === ed.date ? "active" : "";
-      return `<button type="button" class="edition-pill ${active}" role="tab" aria-selected="${state.activeDate === ed.date}" data-date="${escapeHtml(ed.date)}">${escapeHtml(label)}</button>`;
+      const edId = getEditionId(ed);
+      const meta = getSlotMeta(ed);
+      const baseLabel = `${ed.date} ${meta.time} ${meta.shortLabel}`;
+      const label = idx === 0 ? `${baseLabel}（最新）` : baseLabel;
+      const active = state.activeEditionId === edId ? "active" : "";
+      return `<button type="button" class="edition-pill ${active}" role="tab" aria-selected="${state.activeEditionId === edId}" data-edition="${escapeHtml(edId)}">${escapeHtml(label)}</button>`;
     });
-    const allActive = state.activeDate === "ALL" ? "active" : "";
-    buttons.push(`<button type="button" class="edition-pill ${allActive}" role="tab" aria-selected="${state.activeDate === "ALL"}" data-date="ALL">全期彙整總庫（${getAllCases().length}）</button>`);
+    const allActive = state.activeEditionId === "ALL" ? "active" : "";
+    buttons.push(`<button type="button" class="edition-pill ${allActive}" role="tab" aria-selected="${state.activeEditionId === "ALL"}" data-edition="ALL">全期彙整總庫（${getAllCases().length}）</button>`);
     rail.innerHTML = buttons.join("");
 
     rail.querySelectorAll(".edition-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeDate = btn.dataset.date;
+        state.activeEditionId = btn.dataset.edition;
         const url = new URL(window.location.href);
-        if (state.activeDate === "ALL") {
-          url.searchParams.delete("date");
+        url.searchParams.delete("date");
+        if (state.activeEditionId === "ALL") {
+          url.searchParams.delete("edition");
         } else {
-          url.searchParams.set("date", state.activeDate);
+          url.searchParams.set("edition", state.activeEditionId);
         }
         window.history.replaceState({}, "", url.toString());
         renderEditionRail();
@@ -180,16 +207,17 @@
       const pct = allCases.length ? Math.round((doneAll / allCases.length) * 100) : 0;
       document.getElementById("briefing-date-label").textContent = `ARCHIVE MODE · 共 ${state.data.editions.length} 期累積`;
       document.getElementById("briefing-title").textContent = "全期全球 AI Agent 實戰創意點子彙整總庫";
-      document.getElementById("briefing-summary").textContent = `涵蓋所有已發佈期數共 ${allCases.length} 個真實落地案例，支援跨日期依產業、社群熱議來源與關鍵字快速檢索。`;
+      document.getElementById("briefing-summary").textContent = `涵蓋所有已發佈期數共 ${allCases.length} 個真實落地案例（每日 08:00 晨間版與 15:00 午後版自動累積），支援跨期依產業、社群熱議來源與關鍵字快速檢索。`;
       document.getElementById("briefing-recommendation").textContent = "勾選上方「僅顯示待演練」即可快速鎖定尚未實作的跨領域 AI Agent 技能，逐一收編進您的個人 Google Antigravity 技能庫。";
       document.getElementById("edition-progress-text").textContent = `${doneAll} / ${allCases.length}`;
       document.getElementById("edition-progress-fill").style.width = `${pct}%`;
       return;
     }
 
+    const meta = getSlotMeta(ed);
     const doneCount = ed.cases.filter((c) => state.practice.done[c.slug]).length;
     const pct = Math.round((doneCount / ed.cases.length) * 100);
-    document.getElementById("briefing-date-label").textContent = `${ed.date} 晨間自動推播 · ISSUE`;
+    document.getElementById("briefing-date-label").textContent = `${ed.date} ${meta.time} ${meta.fullLabel}自動推播 · ISSUE`;
     document.getElementById("briefing-title").textContent = ed.title;
     document.getElementById("briefing-summary").textContent = ed.summary;
     document.getElementById("briefing-recommendation").textContent = ed.practice_recommendation;
@@ -198,9 +226,20 @@
   }
 
   function getFilteredCases() {
-    const base = state.activeDate === "ALL"
-      ? getAllCases()
-      : (getCurrentEdition()?.cases || []).map((c) => ({ ...c, editionDate: getCurrentEdition().date }));
+    let base;
+    if (state.activeEditionId === "ALL") {
+      base = getAllCases();
+    } else {
+      const ed = getCurrentEdition();
+      const edId = ed ? getEditionId(ed) : "";
+      const meta = ed ? getSlotMeta(ed) : { time: "08:00", shortLabel: "晨間" };
+      base = (ed?.cases || []).map((c) => ({
+        ...c,
+        editionId: edId,
+        editionDate: ed.date,
+        editionSlotLabel: `${ed.date} ${meta.time} ${meta.shortLabel}`,
+      }));
+    }
 
     const q = state.search.trim().toLowerCase();
     return base.filter((c) => {
@@ -230,7 +269,7 @@
     container.innerHTML = list.map((c, idx) => {
       const activeTab = state.activeTabBySlug[c.slug] || "prompt";
       const isDone = Boolean(state.practice.done[c.slug]);
-      const skillGithubUrl = `${REPO_BASE}/skills/${c.editionDate}/${c.slug}/SKILL.md`;
+      const skillGithubUrl = `${REPO_BASE}/skills/${c.editionId}/${c.slug}/SKILL.md`;
       const extraSourcesHtml = (c.additional_sources || []).length
         ? `<div class="extra-sources">${c.additional_sources.map((a) =>
             `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">佐證：${escapeHtml(a.publisher || a.title)}（${escapeHtml(a.date || "")}）↗</a>`
@@ -261,7 +300,7 @@
                 <span class="case-index">#${String(idx + 1).padStart(2, "0")}</span>
                 <span>${escapeHtml(c.flag)} ${escapeHtml(c.country)}・${escapeHtml(c.city)}</span>
                 <span class="industry-tag">${escapeHtml(c.industry)}</span>
-                ${state.activeDate === "ALL" ? `<span class="platform-chip">${escapeHtml(c.editionDate)}</span>` : ""}
+                ${state.activeEditionId === "ALL" ? `<span class="platform-chip">${escapeHtml(c.editionSlotLabel)}</span>` : ""}
               </div>
               ${isDone ? `<span class="done-badge">✓ 已完成實作演練</span>` : ""}
             </div>
@@ -423,12 +462,13 @@
 
   function buildEditionMarkdown(ed) {
     if (!ed) return "";
+    const meta = getSlotMeta(ed);
     const parts = [
-      `# 🌐 每日全球 AI Agent 實戰點子｜${ed.date}`,
+      `# 🌐 每日全球 AI Agent 實戰點子｜${ed.date} ${meta.time} ${meta.fullLabel}`,
       `> ${ed.title}`,
       "",
       `- **跨國五城五業精選**：${ed.summary}`,
-      `- **今日實作建議**：${ed.practice_recommendation}`,
+      `- **本期實作建議**：${ed.practice_recommendation}`,
       "",
     ];
     ed.cases.forEach((c, i) => {
@@ -483,7 +523,8 @@
     document.getElementById("btn-copy-edition-md").addEventListener("click", () => {
       const ed = getCurrentEdition() || state.data?.editions?.[0];
       if (!ed) return;
-      copyText(buildEditionMarkdown(ed), `${ed.date} 完整 Markdown 戰報`);
+      const meta = getSlotMeta(ed);
+      copyText(buildEditionMarkdown(ed), `${ed.date} ${meta.time} 完整 Markdown 戰報`);
     });
   }
 
@@ -495,11 +536,19 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
 
-      const paramDate = new URLSearchParams(window.location.search).get("date");
-      const validDates = new Set(state.data.editions.map((e) => e.date));
-      state.activeDate = paramDate && validDates.has(paramDate)
-        ? paramDate
-        : state.data.editions[0]?.date || "ALL";
+      const params = new URLSearchParams(window.location.search);
+      const paramEdition = params.get("edition");
+      const paramDate = params.get("date");
+      const byId = new Set(state.data.editions.map((e) => getEditionId(e)));
+
+      if (paramEdition && byId.has(paramEdition)) {
+        state.activeEditionId = paramEdition;
+      } else if (paramDate) {
+        const matched = state.data.editions.find((e) => e.date === paramDate || getEditionId(e) === paramDate);
+        state.activeEditionId = matched ? getEditionId(matched) : (state.data.editions[0] ? getEditionId(state.data.editions[0]) : "ALL");
+      } else {
+        state.activeEditionId = state.data.editions[0] ? getEditionId(state.data.editions[0]) : "ALL";
+      }
 
       updateStats();
       populateFilters();

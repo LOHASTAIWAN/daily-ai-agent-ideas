@@ -3,7 +3,10 @@
   "total_cases": 5,
   "cases": [
     {
+      "edition_id": "2026-12-28",
       "date": "2026-12-28",
+      "slot": "am",
+      "publish_time": "08:00",
       "slug": "tw-hotpot-ai-store-manager",
       "country": "台灣",
       "city": "台北",
@@ -13,7 +16,10 @@
       "url_hash": "3f73bbbe278b50e9"
     },
     {
+      "edition_id": "2026-12-28",
       "date": "2026-12-28",
+      "slot": "am",
+      "publish_time": "08:00",
       "slug": "kr-agentic-commerce-pdp-optimizer",
       "country": "韓國",
       "city": "首爾",
@@ -23,7 +29,10 @@
       "url_hash": "f01fbfed65d872dc"
     },
     {
+      "edition_id": "2026-12-28",
       "date": "2026-12-28",
+      "slot": "am",
+      "publish_time": "08:00",
       "slug": "us-healthcare-a2a-prior-auth",
       "country": "美國",
       "city": "舊金山",
@@ -33,7 +42,10 @@
       "url_hash": "b842ebe576d8b5a1"
     },
     {
+      "edition_id": "2026-12-28",
       "date": "2026-12-28",
+      "slot": "am",
+      "publish_time": "08:00",
       "slug": "jp-local-contact-center-copilot",
       "country": "日本",
       "city": "秋田",
@@ -43,7 +55,10 @@
       "url_hash": "0ae8b78177eedc90"
     },
     {
+      "edition_id": "2026-12-28",
       "date": "2026-12-28",
+      "slot": "am",
+      "publish_time": "08:00",
       "slug": "de-industrial-mcp-production-agent",
       "country": "德國",
       "city": "埃爾朗根",

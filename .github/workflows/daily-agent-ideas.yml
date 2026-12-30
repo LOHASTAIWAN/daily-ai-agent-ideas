@@ -1,17 +1,28 @@
-name: Daily Global AI Agent Ideas (08:00 Taipei)
+name: Daily Global AI Agent Ideas (08:00 & 15:00 Taipei)
 
 on:
   push:
     branches: [main]
   schedule:
-    # 每日上午 08:00 台北時間 (UTC 00:00) 全自動搜尋全球 5 國 5 業 AI Agent 實戰案例並發佈更新 GitHub Pages
+    # 每日上午 08:00 台北時間 (UTC 00:00) — 晨間版
     - cron: "0 0 * * *"
+    # 每日下午 15:00 台北時間 (UTC 07:00) — 午後版
+    - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
       target_date:
         description: "指定日期 (YYYY-MM-DD，留空預設今日台北時間)"
         required: false
         default: ""
+      target_slot:
+        description: "發佈時段 (auto=依台北時間自動判別 / am=08:00晨間版 / pm=15:00午後版)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - am
+          - pm
       dry_run:
         description: "僅測試驗證（不提交更新）"
         required: false
@@ -35,11 +46,12 @@ jobs:
       - name: Run schema & artifact self-test
         run: python3 scripts/run_daily_ideas.py --self-test
 
-      - name: Generate today's 5-country AI Agent edition (08:00 Taipei schedule / manual)
+      - name: Generate 5-country AI Agent edition (08:00 / 15:00 Taipei schedule or manual)
         if: github.event_name != 'push'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TARGET_DATE: ${{ github.event.inputs.target_date }}
+          TARGET_SLOT: ${{ github.event.inputs.target_slot || 'auto' }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python3 scripts/run_daily_ideas.py --dry-run
@@ -53,8 +65,9 @@ jobs:
           if [ -n "$(git status --porcelain data/ editions/ skills/ README.md)" ]; then
             git config user.name "daily-ai-agent-bot[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            SLOT_TAG=$(TZ=Asia/Taipei date +%H | awk '{print ($1 < 12) ? "08:00-am" : "15:00-pm"}')
             git add data/ editions/ skills/ README.md
-            git commit -m "feat(daily): publish $(TZ=Asia/Taipei date +%Y-%m-%d) global AI Agent 5 cases"
+            git commit -m "feat(daily): publish $(TZ=Asia/Taipei date +%Y-%m-%d) ${SLOT_TAG} global AI Agent 5 cases"
             git push
           else
             echo "No new changes to commit."
