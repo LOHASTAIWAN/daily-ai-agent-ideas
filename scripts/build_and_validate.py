@@ -168,6 +168,9 @@ def validate_editions(payload: dict[str, Any]) -> list[str]:
                 validate_url(str(src.get("url", "")), f"{cp}.source.url", errors)
 
             for a_idx, asrc in enumerate(case.get("additional_sources", [])):
+                if not isinstance(asrc, dict):
+                    errors.append(f"{cp}.additional_sources[{a_idx}]: must be an object")
+                    continue
                 validate_url(str(asrc.get("url", "")), f"{cp}.additional_sources[{a_idx}].url", errors)
 
             buzz = case.get("social_buzz", {})
