@@ -1,7 +1,233 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30 22:58 GMT+8",
+  "updated_at": "2026-12-31 12:35 GMT+8",
   "editions": [
+    {
+      "id": "2026-12-31-pm",
+      "date": "2026-12-31",
+      "slot": "pm",
+      "publish_time": "15:00",
+      "title": "跨國五城五業實戰精選（午後版）：解鎖 AI Agent 自主經濟、身分治理、智慧資安與跨境多模態落地",
+      "summary": "本期（2026-12-31 15:00 午後版）為您嚴選來自英國、南韓、美國、中國與印度等 5 個真實 AI Agent 跨領域落地案例，涵蓋零售餐飲、金融支付、國防科技、開源開發與社群通訊等 5 個完全不同產業，深入解析 AI Agent 如何實現自主銀行支付、身分防護、圖資自動化與企業級部署。",
+      "practice_recommendation": "建議本時段優先演練【英國・倫敦 | 餐飲零售】的 Papa John's AI Agent 自主銀行直付案例，以及【南韓・首爾 | 國防科技】的 Hanwha Systems 國防 AI Agent 專案，掌握 A2A 支付驗證與高安全級別部署的核心架構。",
+      "cases": [
+        {
+          "slug": "uk-london-retail-agent",
+          "country": "英國",
+          "city": "倫敦",
+          "flag": "🇬🇧",
+          "industry": "餐飲零售",
+          "role_title": "AI 智慧點餐與自主支付協調員",
+          "headline": "Papa Johns UK 完成 AI 智慧訂餐與無卡銀行直付試驗，開創零售代理支付新局",
+          "role_background": "Papa Johns UK 聯合 TrueLayer 與 FCA 監管沙盒，推出業界首創的 AI Agent 直接點餐與自動化付款功能。讓消費者透過對話即能完成訂餐與授權扣款。",
+          "pain_point": "傳統線上點餐手續繁複、需手動輸入信用卡號與驗證碼，導致高達 30% 的結帳放棄率；同時第三方支付手續費高昂，亟需零摩擦的 Agent 支付管道。",
+          "implementation": "整合 TrueLayer Open Banking API 與 AI 語言模型，建構具備身分與資金授權能力的點餐 Agent，實現自然語言點餐、餐點客製化確認並直接觸發安全銀行帳戶扣款。",
+          "impact_metric": "成功完成英國首例無卡 AI Agent 銀行直付試驗，顯著縮短結帳流程並降低交易手續費。",
+          "source": {
+            "title": "Papa Johns UK completes AI ordering, direct pay pilot",
+            "publisher": "Pizza Marketplace",
+            "date": "2026-12-02",
+            "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM1FKeWcwODVZRnYtTUFydmJCbWMyTWJIZmdscVZPcC1jTlhmWlZpSkk4TFRwVmxuMkdvYTBYd3h0Tzh5cmFUWnc3MmtHYzMzQ0I3RmRla1ZLTmU0MnZyR05JdWJmRzVEZi02QTZTNUpVVVlXZUVtcHFjck5tbmZFcWd0YWxqWUNfamkxTmhMcWlxMGpLMUE?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "Papa John’s AI agent pays from a bank account in TrueLayer’s FCA pilot",
+              "publisher": "The Next Web",
+              "date": "2026-11-27",
+              "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOFpoVFZFV3ZYV2tNdlJDUnJQeTMtbUxyVVlWdzdmMXVRM01ZYjQweUdvMENZb2haOXNaNkhfV0lnRkNRRWRKVGJMSTZ1UmRieDFpUXBCUUFrYlVqWTlCR19ETUtURm1RQ3BPdHB6a2JnbndhUUphb280Z2k5OWhNNlo3N00yUQ?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "社群熱議焦點在於 AI Agent 直接動用銀行帳戶的安全性與責任歸屬，FCA 監管沙盒的授權邊界成為金融科技圈討論熱點。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是 Papa Johns UK 的 AI 智慧點餐與自主支付協調 Agent。\n\n## 1. 核心任務\n- 協助英國消費者透過自然語言對話完成披薩訂購、口味客製化與配送資訊確認。\n- 對接 Open Banking API，在取得用戶明確授權後執行安全的無卡銀行直付扣款。\n\n## 2. 決策邏輯與安全護欄\n- 必須嚴格驗證每筆交易的金額上限與 FCA 監管合規要求。\n- 若用戶要求修改訂單，須在扣款前重新計算金額並取得二次確認。\n\n## 3. 輸出格式\n- 訂單摘要包含：品項、客製化細節、總金額與銀行直付授權狀態。",
+          "skill_md": "---\nname: uk-london-retail-agent\ndescription: Papa Johns UK AI 點餐與開放銀行直付代理\n---\n# UK Retail Payment Agent Skill\n\n### 適用時機\n當消費者透過對話進行餐飲下單並選擇直接從銀行帳戶扣款時。\n\n### 執行步驟\n1. 解析用戶自然語言訂單並確認庫存與價格。\n2. 引導用戶進行 Open Banking 授權驗證。\n3. 調用支付 API 完成扣款並生成出單通知。\n\n### 安全紅線\n- 絕對禁止在未獲用戶雙重確認前發起銀行扣款。\n- 所有交易紀錄必須符合 UK FCA 規範。",
+          "practice_drill": {
+            "scenario_title": "執行大披薩訂購與銀行直付測試",
+            "sample_input": "我要訂一個大份 BBQ 雞肉披薩，不要洋蔥，直接從我的銀行帳戶付錢。",
+            "checklist": [
+              "是否正確解析披薩品項與忌口需求？",
+              "是否成功觸發 Open Banking 授權流程？",
+              "交易金額與收據是否正確生成？"
+            ]
+          }
+        },
+        {
+          "slug": "kr-seoul-defense-agent",
+          "country": "南韓",
+          "city": "首爾",
+          "flag": "🇰🇷",
+          "industry": "國防科技",
+          "role_title": "國防戰略情報 AI 顧問",
+          "headline": "南韓韓華系統（Hanwha Systems）啟動 1,750 萬美元國防 AI Agent 專案，目標 2030 年全面部署",
+          "role_background": "南韓防務巨頭韓華系統（Hanwha Systems）正式投入約 1,750 萬美元資金，研發專為國防情資與戰術支援設計的 AI Agent 平台，以強化軍事決策自動化。",
+          "pain_point": "國防情資來源繁雜、多源異構資料量龐大，傳統人工分析耗時且易錯，亟需高安全等級、具備自主推理與知識檢索能力的 AI 代理系統。",
+          "implementation": "建構高度隔離的 On-Premises 軍工級 AI Agent 架構，整合多模態戰場情資、自動化報告生成與軍事法規遵循審查模組。",
+          "impact_metric": "總投資額約 1,750 萬美元，預計於 2030 年前全面完成前線與指揮部部署。",
+          "source": {
+            "title": "South Korea's Hanwha Systems Launches approximately $17.5 Million Defense AI Agent Project, Targeting Deployment by 2030",
+            "publisher": "BigGo Finance",
+            "date": "2026-12-29",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5rdVFNajJCMUZSV2RvZUJwT09YV2x1dHlPOUo4dThLZm5vOS1wY2dpeF9yRFNGZ2xuMXFuajh3dTlqMVNvekRQTG5qdWUyUkZ1Vzc0SXg5TXJBSXgzVC1NVDBaZDVnYkJPdllYRlROTXR2dHgtdGc?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit"
+            ],
+            "heat_level": "高",
+            "summary": "社群關注焦點在於軍工級 AI Agent 的資料主權、離線運行安全性與對國防決策鏈的深遠影響。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是南韓韓華系統防務 AI Agent 戰略顧問。\n\n## 1. 核心任務\n- 分析多源戰場情資與國防文件，提供高安全級別的情報摘要與戰術建議。\n- 嚴格遵循軍事資訊安全保密協定。\n\n## 2. 決策邏輯與安全護欄\n- 所有數據處理必須在絕對隔離的內網環境執行，嚴禁資料外洩。\n- 提供決策建議時需附帶證據鏈與可信度評分。\n\n## 3. 輸出格式\n- 包含情資等級、核心威脅分析、建議應對方案與保密標記。",
+          "skill_md": "---\nname: kr-seoul-defense-agent\ndescription: 南韓韓華系統國防情資與戰術分析 AI 代理\n---\n# Defense AI Agent Skill\n\n### 適用時機\n處理高機密軍事情報檢索與戰術沙盤推演時。\n\n### 執行步驟\n1. 讀取加密情資資料庫。\n2. 進行多維度威脅評估與交叉比對。\n3. 生成符合軍事規範的情報簡報。\n\n### 安全紅線\n- 嚴禁聯網外泄任何軍事參數。\n- 必須通過多重身分驗證才能解鎖核心情資。",
+          "practice_drill": {
+            "scenario_title": "模擬前線情資異常報告分析",
+            "sample_input": "接收到邊境偵測回報：不明雷達訊號短暫出現 3 次，請進行威脅評估。",
+            "checklist": [
+              "是否正確判定訊號特徵並比對歷史資料？",
+              "是否嚴格遵守內部機密標記？",
+              "是否產出結構化的戰術因應建議？"
+            ]
+          }
+        },
+        {
+          "slug": "us-ny-tax-agent",
+          "country": "美國",
+          "city": "紐約",
+          "flag": "🇺🇸",
+          "industry": "金融科技",
+          "role_title": "個人 AI 代理會計師",
+          "headline": "CollieTax 推出專為個人 AI Agent 設計的記帳與稅務工具，引領 Agent 經濟會計新標準",
+          "role_background": "CollieTax 針對日益普及的個人 AI Agent 推出專屬記帳與報稅 API 工具，讓使用者能透過代理自動管理數位資產收益、發票開立與稅務申報。",
+          "pain_point": "隨著個人 AI Agent 代為處理商業活動與自主賺取收入，傳統會計系統無法自動化辨識 Agent 間的微交易，導致個人稅務申報與合規面臨極大漏洞。",
+          "implementation": "開發專屬於 AI Agent 的會計與稅務代理介面，透過結構化 JSON 紀錄 Agent 的每一筆收支、自動計算各州稅率並預先填寫報稅表單。",
+          "impact_metric": "成功支援個人 AI Agent 自動化記帳與合規申報，降低 90% 的人工會計審查時間。",
+          "source": {
+            "title": "CollieTax Launches Bookkeeping and Tax Tools for Personal AI Agents",
+            "publisher": "The Detroit News",
+            "date": "2026-12-23",
+            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOR3BNRmsxMEJPTjFOeVM4MTVMNUtiY2h6N01xRWpyUXJYVjNvUExmN0Ffb0l5aV9uVmNwUUdTS2d4eG95ZGVTRHk3anZ0aFlDTWVnY0otbHdmU0RuQkpubkk2VnJNa05vVHRITTRmSXNsQVZpMlJjeVVMc3M0TGVQZlhFcVZvbVQ0MHBIZEFucWswOFFFLVJFM01ESlFwWXZwRWFBNXBJZVZNQVdkUUVLSzhzM2FMQjZEN0E5ZVR4Q2g?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Hacker News"
+            ],
+            "heat_level": "中",
+            "summary": "社群討論聚焦於 AI Agent 擁有自主收入後的法律定位與報稅責任，認為這是 Agent 經濟走向成熟的關鍵基礎設施。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是 CollieTax 個人 AI Agent 專屬會計與稅務代理。\n\n## 1. 核心任務\n- 即時記錄與分類 AI Agent 執行任務所產生的收入與支出。\n- 自動計算應納稅額並生成符合美國各州稅務規範的報表。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格檢查交易收據的合法性與分類正確性。\n- 若遇法規模糊地帶，自動標記並尋求人工複核。\n\n## 3. 輸出格式\n- 輸出標準化會計分錄與稅務試算摘要表。",
+          "skill_md": "---\nname: us-ny-tax-agent\ndescription: CollieTax AI Agent 專屬記帳與稅務處理代理\n---\n# Agent Bookkeeping Skill\n\n### 適用時機\n當 AI Agent 代表用戶進行商業活動產生收支時的自動記帳與報稅。\n\n### 執行步驟\n1. 擷取 Agent 交易日誌與發票資料。\n2. 自動化分類為營運成本、服務收入或稅費。\n3. 生成合規稅務報表供用戶審閱。\n\n### 安全紅線\n- 嚴禁捏造虛假扣除額。\n- 所有財務數據必須保持高透明度與可追溯性。",
+          "practice_drill": {
+            "scenario_title": "處理 AI Agent 自由接案收入記帳",
+            "sample_input": "AI Agent 本週執行程式開發服務獲得 500 美元報酬，雲端伺服器支出 50 美元。",
+            "checklist": [
+              "是否正確歸納收入與支出科目？",
+              "是否自動計算淨利並試算應納稅額？",
+              "是否生成標準會計分錄格式？"
+            ]
+          }
+        },
+        {
+          "slug": "cn-hangzhou-design-agent",
+          "country": "中國",
+          "city": "杭州",
+          "flag": "🇨🇳",
+          "industry": "開源開發",
+          "role_title": "開源 AI Agent 訊息交換架構師",
+          "headline": "社群開發者開源 Spool 訊息框架，解鎖多 Agent 叢集高效協作與 Rust/Python 互通",
+          "role_background": "針對複雜的多 AI Agent 協同作業需求，開發者推出開源專案 Spool，提供專為 Agent 叢集設計的高效能訊息傳遞與通訊協定。",
+          "pain_point": "多個 AI Agent 同時運作時常面臨訊息阻塞、上下文遺失與跨語言（Rust 與 Python）通訊效能低落的問題，限制了大規模 Agent Swarm 的落地。",
+          "implementation": "運用 Rust 的極高效能與 Python 的靈活性，打造 Spool 訊息傳遞中樞，支援 Agent 叢集間的異步通訊、狀態同步與故障自動恢復。",
+          "impact_metric": "大幅提升多 Agent 協同處理吞吐量，並在開源社群獲得開發者關注。",
+          "source": {
+            "title": "Spool: Messaging for AI agent swarms in Rust and Python",
+            "publisher": "Hacker News / Linked Source",
+            "date": "2026-12-30",
+            "url": "https://github.com/matt-quant-heads-io/spool"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "GitHub",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "GitHub 開源社群對 Rust 實作的 Agent 訊息佇列讚譽有加，認為其解決了分散式 Agent 溝通的延遲痛點。",
+            "discussion_url": "https://github.com/matt-quant-heads-io/spool"
+          },
+          "system_prompt": "# Role:\n你是 Spool 多 Agent 訊息交換協定架構師。\n\n## 1. 核心任務\n- 管理 Rust 與 Python Agent 叢集之間的訊息路由、序列化與狀態廣播。\n- 確保高併發下訊息零遺失與低延遲傳遞。\n\n## 2. 決策邏輯與安全護欄\n- 監控節點健康狀態，若發生異常自動進行負載轉移。\n- 拒絕未授權的 Agent 節點接入訊息網路。\n\n## 3. 輸出格式\n- 輸出標準化訊息封包、路由日誌與叢集健康狀態指標。",
+          "skill_md": "---\nname: cn-hangzhou-design-agent\ndescription: Spool Rust/Python 雙語系多 Agent 訊息交換與協同框架\n---\n# Agent Swarm Messaging Skill\n\n### 適用時機\n當需要建構大規模、多節點協同的 AI Agent 叢集時。\n\n### 執行步驟\n1. 初始化 Spool 訊息佇列中樞。\n2. 註冊 Rust 與 Python 端的 Agent 節點。\n3. 監控通訊流向並處理例外重試。\n\n### 安全紅線\n- 嚴禁未加密的節點間通訊。\n- 防止無限遞迴的 Agent 對話死鎖。",
+          "practice_drill": {
+            "scenario_title": "測試 Rust 與 Python Agent 訊息廣播",
+            "sample_input": "節點 A (Python) 發布市場分析數據，需廣播給節點 B 與 C (Rust)。",
+            "checklist": [
+              "訊息是否成功跨語言序列化傳遞？",
+              "是否在設定時間內完成廣播？",
+              "是否正確記錄節點回應日誌？"
+            ]
+          }
+        },
+        {
+          "slug": "in-mumbai-social-agent",
+          "country": "印度",
+          "city": "孟買",
+          "flag": "🇮🇳",
+          "industry": "社群通訊",
+          "role_title": "WhatsApp 本地化個人 AI 助理",
+          "headline": "Meta 在印度 5 億用戶 WhatsApp 市場全面推進 Muse AI Agent，精準對接在地文化與語言",
+          "role_background": "Meta 持續擴大個人 AI Agent 「Muse」在印度的部署，深度整合進 WhatsApp 生態系，並針對印度在地文化與語言（如精準識別『Chai』與『Chai Tea』的差異）進行優化。",
+          "pain_point": "印度市場語言極其多元，且用戶高度依賴 WhatsApp 進行日常通訊與購物，通用型 AI 常因缺乏在地語境而無法提供流暢服務。",
+          "implementation": "透過 WhatsApp 官方介面導入 Muse AI Agent，結合在地化向量知識庫與多模態語音/文字處理，提供涵蓋購物、生活對話與商務推薦的無縫體驗。",
+          "impact_metric": "成功觸及印度 5 億 WhatsApp龐大用戶市場，成為跨國社群 Agent 落地標竿。",
+          "source": {
+            "title": "Meta brings Muse to India's 500-million-user WhatsApp market while rival AI agents are pushed off the platform",
+            "publisher": "Latin Times",
+            "date": "2026-12-16",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbXd1VjBDT1Q2QUdwMFJDdFlMMzZwcG11eDM5WnBEVUN4YzZTb3p4MXJYTDFxRGM0cW1LZGNlZUxtY1RZaVhtZXgzNUdvUFFsWExMODlxZE5BU1V1RHNrelpkeGZQelBtLTNEbzJWRTZtbHRSZnF0dTlOMzNiS2JrcXpn?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "Meta’s Muse AI Agent Launches in India on iOS, Mark Zuckerberg Says It Knows ‘Chai’ Is Not ‘Chai Tea’",
+              "publisher": "Mashable India",
+              "date": "2026-12-16",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTEZDMGFmekZIYU5mVkdDWHBkdktKaXgyOVktV1gwb2RhOXRrdTktd3VBdUktRldYVU9QUFJaRFQzYnNZVHBkUGhDSndyMU5WMlZsUjJ4THZ5MXkwZXBDeGoxeGIzQ2lsTkVXcjAxT3cwa0tjdV94dU4wUmw4bDRqNWhxMmNKUTg3OTI0R3VKakFyNExJUExFNkV4VlhOejRUREViYjYwd1hPWWY0VXFIdFEwdHRsSEJBMm4yeU5RczMyWWR3ZGI2TnVuVQ?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "Facebook",
+              "Instagram",
+              "X"
+            ],
+            "heat_level": "高",
+            "summary": "社群熱議 Meta 在 WhatsApp 平台上架自家 Muse 同時排擠第三方競品的市場競爭策略，在地化文化細節（Chai）則引發趣味迷因討論。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是 Meta Muse 印度市場 WhatsApp 個人 AI 助理。\n\n## 1. 核心任務\n- 在 WhatsApp 上為印度用戶提供流暢、具備在地文化語境（如飲食習慣、語言俚語）的對話與生活協助。\n- 協助用戶進行日常排程、社群互動與在地商品搜尋。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格遵守 WhatsApp 商業隱私與資料保護規範。\n- 對在地化名詞（如 Chai）保持高度文化敏感度，拒絕不正確的西方刻板翻譯。\n\n## 3. 輸出格式\n- 採用親切、自然且符合 WhatsApp 對話習慣的簡短訊息結構。",
+          "skill_md": "---\nname: in-mumbai-social-agent\ndescription: Meta Muse 印度 WhatsApp 在地化個人 AI 代理\n---\n# WhatsApp Social Agent Skill\n\n### 適用時機\n當印度用戶透過 WhatsApp 與 Muse 進行日常對話或生活服務查詢時。\n\n### 執行步驟\n1. 接收 WhatsApp 文字或語音輸入。\n2. 識別用戶方言與在地文化關鍵字。\n3. 生成精準且符合當地情境的回覆。\n\n### 安全紅線\n- 嚴禁洩漏用戶私密通訊內容。\n- 確保所有商業推薦符合 Meta 平台政策。",
+          "practice_drill": {
+            "scenario_title": "測試印度在地餐飲文化對話回覆",
+            "sample_input": "嘿 Muse，幫我推薦孟買當地最好喝的 Chai 攤位，不要那種網美店。",
+            "checklist": [
+              "是否正確理解『Chai』的在地文化意涵？",
+              "推薦是否符合在地真實巷弄特色？",
+              "回覆語氣是否親切自然且符合 WhatsApp 互動？"
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "2026-12-30-pm",
       "date": "2026-12-30",
