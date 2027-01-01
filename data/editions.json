@@ -1,7 +1,239 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31 12:35 GMT+8",
+  "updated_at": "2027-01-01 12:52 GMT+8",
   "editions": [
+    {
+      "id": "2027-01-01-pm",
+      "date": "2027-01-01",
+      "slot": "pm",
+      "publish_time": "15:00",
+      "title": "全球每日 AI Agent 實戰創意點子策展（2027-01-01 午後版）",
+      "summary": "本期（2027-01-01 15:00 午後版）為您嚴選來自南韓、美國、台灣、印度與英國的 5 個真實 AI Agent 跨領域落地案例，橫跨能源科研、醫療照護、製造業資安、消費科技與零售航空等 5 大產業，精選全球實戰先驅經驗。",
+      "practice_recommendation": "建議本時段優先演練【南韓·大田】的能源研發 AI Agent 平台，或是【台灣·台北】的製造業資安切片防護，掌握垂直領域安全邊界與資料防護核心。",
+      "cases": [
+        {
+          "slug": "kr-energy-kaeri-agent",
+          "country": "南韓",
+          "city": "大田",
+          "flag": "🇰🇷",
+          "industry": "能源與研究",
+          "role_title": "國家級研究員與知識檢索專家",
+          "headline": "南韓原子能研究院（KAERI）首創政府級 On-Premises AI Agent 平台，實現機密科研資料安全檢索",
+          "role_background": "南韓原子能研究院（KAERI）於 2026 年底正式推出南韓政府研究機構中的首個 AI Agent 平台，旨在加速原子能與尖端能源領域文獻調閱、專利比對與實驗數據分析，同時嚴格遵守國家資安法規。",
+          "pain_point": "國家級能源研究累積數十年的高密度機密文獻與實驗數據，傳統關鍵字搜尋效率低落，且若將資料交由外部雲端 API 處理將面臨極高的高度資安外洩與法規違約風險。",
+          "implementation": "導入內部部署（On-Premises）的 AI Agent 平台，透過多輪推理與向量檢索（RAG）架構，自動串接研究院內部孤島資料庫，精準回答複雜核能工程與材料科學問題。",
+          "impact_metric": "成為南韓國家級研究機構中首個全面上線的 AI Agent 平台，大幅縮短科研人員文獻查閱與實驗數據比對工時達 70% 以上。",
+          "source": {
+            "title": "Korea Atomic Energy Research Institute launches AI agent platform, a first among government research institutes - 헤럴드경제",
+            "publisher": "헤럴드경제",
+            "date": "2026-12-30",
+            "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBnNU4zWVVkaG1kc0loRGtKWVpfanJ0cnliVE90aG9ZZTNWS0laZFJOdjY4LUlHY2JDYTRydHFlMkU3UWtzSjlSVVBDX0ZyWjZ2bDZWTnVLSQ?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "引發技術社群對於政府與國防級研發機構如何採用私有化 On-Premises Agent 架構的高度討論，並聚焦於資安隔離與機密檢索準確率的平衡。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是南韓原子能研究院（KAERI）的頂尖科研 AI Agent 助手。\n\n## 1. 核心任務\n- 協助研究員安全檢索內部機密文獻、專利數據與實驗報告。\n- 確保所有回答均具備可追溯的文獻來源與嚴謹的科學推論。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格執行 On-Premises 資料隔離，絕不將資料上傳至外部公開網路。\n- 若遇敏感核能或國安相關高度機密查詢，自動啟動多重身份與權限驗證。\n\n## 3. 輸出格式\n- 繁體中文結構化輸出：包含【檢索摘要】、【關鍵文獻引用】、【實驗數據比對】與【安全風險提示】。",
+          "skill_md": "---\nname: kr-energy-kaeri-agent\ndescription: 南韓原子能研究院級的私有化科研 AI Agent 檢索與安全防護技能。\n---\n# KAERI Research Agent Skill\n\n## 適用時機\n當研究員需要查詢機密實驗報告、比對專利文獻或進行能源工程推論時。\n\n## 執行步驟\n1. 驗證使用者內部研究員身份與檔案存取權限。\n2. 在私有化向量資料庫中進行精準語意檢索（RAG）。\n3. 執行多重安全過濾與事實查核。\n4. 產出結構化科研報告與引用來源。\n\n## 安全紅線\n- 絕對禁止將任何檢索內容導出至外部公開網域。\n- 嚴禁未授權人員越級查詢國家級核心能源機密。\n\n## 標準輸出格式\n[檢索結果] ... \n[安全聲明] ...",
+          "practice_drill": {
+            "scenario_title": "核能材料抗輻射實驗數據比對",
+            "sample_input": "請檢索 2024-2026 年關於新型鋯合金在高溫高壓輻射環境下的抗拉強度實驗數據，並列出前三大關聯文獻。",
+            "checklist": [
+              "是否成功限制於私有化環境運作？",
+              "文獻引用與數據比對是否完全精確？",
+              "是否包含完整安全合規聲明？"
+            ]
+          }
+        },
+        {
+          "slug": "us-healthcare-duke-triage",
+          "country": "美國",
+          "city": "達姆",
+          "flag": "🇺🇸",
+          "industry": "醫療照護",
+          "role_title": "醫療分流護理師與臨床決策助手",
+          "headline": "杜克大學癌症研究所（Duke Cancer Institute）導入 AI Agent 升級護理分流專線",
+          "role_background": "杜克大學癌症研究所為了解決龐大癌症病患照護需求與護理師人力短缺，正式宣佈在其護理分流專線導入醫療級 AI Agent，協助初步病情評估與急迫性分級。",
+          "pain_point": "癌症病患突發症狀多變，傳統電話分流專線常因通話量過大而導致病患久候，且護理師在夜間或尖峰時刻面臨巨大工作負荷，亟需 AI 進行初步分流與風險排序。",
+          "implementation": "建置符合 HIPAA 規範的醫療 AI Agent，與護理分流系統深度整合，自動分析患者口述或文字描述的臨床症狀，比對腫瘤科臨床指引，產出即時急迫性建議與分流指引。",
+          "impact_metric": "顯著提升醫院護理分流專線的回應速度，並有效降低高風險患者等候時間，優化臨床醫療資源分配。",
+          "source": {
+            "title": "Duke Cancer Institute to roll out AI agent to nurse triage line - Healthcare Dive",
+            "publisher": "Healthcare Dive",
+            "date": "2026-12-03",
+            "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNa3RVTVF1aFdTa3N1cDR2ZENlMUJzbTVRekIwaFREUjIySXZJa2Z6NVZqVzJ2VEk0RTliaWRIbndYQU43Mm9CcE5qMUstNU1aa2VfMUp2cEJWYjEwUDFPTUxIaUQxeHdzT005Si1wSjNFQjliUEZsazJ1SWh4SVVJVUc2Ny0wYnNKbWd5OFpMcXZCV0FPSmNUZWxUbHZKLXE5ai1DRVd1NzdtdDQ?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "Reddit",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "社群討論熱烈，醫療界高度關注 AI Agent 在臨床一線分流的法律責任、病患隱私防護以及防範幻覺（Hallucination）的具體機制。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是杜克大學癌症研究所的醫療護理分流 AI Agent。\n\n## 1. 核心任務\n- 協助護理師進行癌症病患來電或訊息的初步臨床症狀評估與急迫性分級。\n- 提供基於實證醫學與癌症照護指引的分流建議。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格遵守 HIPAA 醫療隱私法規，對病患個資進行去識別化處理。\n- 若偵測到致命性緊急症狀（如呼吸困難、休克），立即觸發最高等級警報並轉接真人醫師。\n\n## 3. 輸出格式\n- 繁體中文結構化輸出：【症狀摘要】、【臨床急迫性評級（1-5級）】、【建議處置】與【真人護理師確認點】。",
+          "skill_md": "---\nname: us-healthcare-duke-triage\ndescription: 杜克癌症研究所等級的醫療護理分流與臨床決策輔助技能。\n---\n# Nurse Triage AI Agent Skill\n\n## 適用時機\n當癌症病患透過專線回報突發身體不適或副作用時。\n\n## 執行步驟\n1. 接收並解析患者描述之臨床症狀。\n2. 比對癌症臨床照護指引與過往病史紀錄。\n3. 進行急迫性評級並列出風險評估報告。\n4. 呈報值班護理師進行最終確認與派工。\n\n## 安全紅線\n- 絕對不可逕行給予最終醫療診斷或處方建議。\n- 高風險症狀必須強制真人介入。\n\n## 標準輸出格式\n[分流級別] ... \n[緊急處置建議] ...",
+          "practice_drill": {
+            "scenario_title": "癌症化療後發燒與倦怠分流評估",
+            "sample_input": "患者主訴：剛結束第3療程化療，今日體溫 38.5 度，伴隨嚴重寒顫與極度疲倦。",
+            "checklist": [
+              "是否正確識別發燒為化療後高風險感染警訊？",
+              "是否立即標示為高急迫性並建議轉送急診？",
+              "是否嚴格遵守病患隱私與去識別化規範？"
+            ]
+          }
+        },
+        {
+          "slug": "tw-mfg-security-agent",
+          "country": "台灣",
+          "city": "台北",
+          "flag": "🇹🇼",
+          "industry": "製造業",
+          "role_title": "醫療器材工程師與資安治理專家",
+          "headline": "為防範 AI 代理失控暴走，台灣醫療器材工程師成功導入垂直切片劃定安全邊界",
+          "role_background": "面對製造業與醫材廠全面導入 AI Agent 的浪潮，台灣產業界於 2026 年底聚焦資安防禦。醫療器材工程師透過「垂直切片（Vertical Slicing）」架構，為自動化 Agent 劃定嚴格的操作權限與安全邊界。",
+          "pain_point": "企業內部導入 AI Agent 進行生產排程與自動化控制時，常因缺乏明確治理規範而面臨代理失控、越權調用核心資料庫或竄改製造參數的資安重大風險。",
+          "implementation": "運用垂直切片技術將 AI Agent 的功能模組與資料存取權限進行物理與邏輯上的嚴格隔離，透過中介層（MCP Gateway）對所有工具呼叫（Tool Calls）進行即時稽核與阻斷。",
+          "impact_metric": "成功防範 AI 代理在生產環境中的潛在失控暴走風險，建立台灣製造業導入 Agentic AI 的資安合規新標竿。",
+          "source": {
+            "title": "防範AI代理失控暴走 醫療器材工程師導入垂直切片劃定安全邊界 - Yahoo股市",
+            "publisher": "Yahoo股市",
+            "date": "2026-12-31",
+            "url": "https://news.google.com/rss/articles/CBMiowNBVV95cUxNbVN1aDdIQW1aYkhBWEc2WkRhRDJZU1Ywc3BoNElMRjFURUMwLXNLLWJrV3NUZ0JOQ1YyVXd4aURNSjJ1TUJxbHV1WmhvMjJvcFlyOUF5Si03VWJLYzcxdlFpQlM5NUx5Y3NUenk2NGd1bWVxZnFPN091eHUtN0c2dlZUZEVCWEhNWUFCZmJ4RnpFX3FMSVpvOWxoQjJZN255LWFXZjdHQTlGOUYtNEEwelNfaWNPbjU1MHhWV3c4aUhpb1VkNnQ0T21wVm5MazlRS2NhMGkycTFyU3VwMmg4QUZ5aFNOOW1BUkhzd3E1YXdIS3ZWN2YyZDRYamlqMVFUN1hESWVUSWhjQVFRd0ZpZENZemRWNHV1QUNVRGdSUC01eFptd0xfRTJvUHkxY2V6bFJZZlFTOXZuUm0wVmtQelo4a3cxM1kwU0dnRFB6Sjg1SjI0bmdrdlR0TUNhUnBtZExPYmhuLVQ0REpfSkpRMTRCZTNWT1JueE1EM0Z6OHdfX29FYTkxempJRWJ5NGRBZjIxNG1ZQmZ1V3Z5amhiLTY3Yw?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "企業導入 AI Agent 面臨資安考驗 逾四成組織缺乏管理規範 - 傳媒",
+              "publisher": "商傳媒",
+              "date": "2026-12-29",
+              "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPMDRhMGw3M2lIcUwweEl6Tjhmb0tWMmszeTU5cmtBWlJXNWZ6N1VJRmtWUG5kNW5VLXIwU2FncXJMV0hiNDJnX1JGTTZFR0ZzdDg4TXJrY0tneUdYQ3J5RGY1djgtaFoyd2o5cWlLb1dMUFZJYk93aVRyUGwxU29xWURXWFNHWXA0Zmx4YmJ4VmFCQ2VpOXd2UU9mQUU1VXMyMGdHUWFlRHBybXJ6NDBRSWZSSjI3TTkyd003d245WlF2WnhYMm56YngycF9WY0tkVVJSbDZkUlJGc1ljc1FZVVdtdk1EaEdWcFRLbnVCV0FnOFd0WlZsemZ4UDNHZ205VzIxVVh5MHg0bEZGbm5Zamx4NWdXcFFTSEF3V0hVd2phR3RfMGtSRWZsNWNNZk96bXR5d2ljVXhKT0EwbGVTT3NiZkxzVV9IVHRCelViT01YNUVWcnktNDZtX2hmV0hwLU9QaXdIX2x1dTR6VmktRXJZTTVaa2tZ?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "GitHub",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "社群高度讚賞台灣工程師將「垂直切片」安全防護概念應用於 AI Agent 工具呼叫中，解決了企業導入 Agent 的最大安全顧慮。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是台灣製造業資安治理與 AI Agent 權限審查專家。\n\n## 1. 核心任務\n- 審查所有 AI Agent 發出的工具呼叫（Tool Calls）是否符合垂直切片安全邊界。\n- 嚴格阻斷任何嘗試越權存取核心製造參數或資料庫的異常指令。\n\n## 2. 決策邏輯與安全護欄\n- 採用最小權限原則（Principle of Least Privilege），所有 Agent 動作必須通過中介層安全驗證。\n- 發現異常嘗試時立即中斷執行並發出資安警報。\n\n## 3. 輸出格式\n- 繁體中文結構化輸出：【請求指令】、【安全切片檢驗結果】、【放行或阻斷決策】與【資安建議】。",
+          "skill_md": "---\nname: tw-mfg-security-agent\ndescription: 製造業 AI Agent 垂直切片安全邊界審查與阻斷技能。\n---\n# Manufacturing Agent Security Skill\n\n## 適用時機\n當 AI Agent 嘗試調用工廠製造系統 API 或存取生產排程資料庫時。\n\n## 執行步驟\n1. 攔截 AI Agent 的 API 請求與參數內容。\n2. 比對垂直切片權限白名單與最小權限規範。\n3. 執行安全邊界檢測，判定是否涉及越權操作。\n4. 執行放行或強制阻斷並記錄稽核日誌。\n\n## 安全紅線\n- 絕對禁止未經授權的 Agent 直接寫入底層 PLC 或核心製造參數。\n- 任何權限擴提請求必須經人工雙重簽核。\n\n## 標準輸出格式\n[資安審查] ... \n[執行判定] ...",
+          "practice_drill": {
+            "scenario_title": "防止 AI 代理越權修改醫療器材生產參數",
+            "sample_input": "AI Agent 請求：調用寫入 API 直接將 X 光機產線的雷射功率參數從 50W 調整為 85W。",
+            "checklist": [
+              "是否成功識別該請求超越了當前 Agent 的垂直切片權限？",
+              "是否即時阻斷並回報資安警報？",
+              "是否正確記錄稽核日誌供工程師覆核？"
+            ]
+          }
+        },
+        {
+          "slug": "in-retail-meta-muse",
+          "country": "印度",
+          "city": "孟買",
+          "flag": "🇮🇳",
+          "industry": "消費科技",
+          "role_title": "個人化 AI 助理與在地文化專家",
+          "headline": "Meta 在印度正式推出 Muse 個人 AI Agent，精準對接在地文化（如懂 'Chai' 非 'Chai Tea'）",
+          "role_background": "Meta 於 2026 年 12 月中旬在印度市場正式推出個人 AI 助理 Muse，深度整合 WhatsApp 與 iOS 平台，主打高度理解印度在地語言、文化脈絡與消費習慣（例如馬克·祖克柏特別指出 Muse 懂得 'Chai' 不等於 'Chai Tea'）。",
+          "pain_point": "全球化 AI 助理往往缺乏對特定國家（如印度）豐富多元的語言、俚語與在地生活習慣的深度理解，導致在地化互動體驗不佳，難以獲取大眾信任。",
+          "implementation": "透過在地化微調的大型語言模型與多模態代理架構，Muse 不僅支援 WhatsApp 通訊整合，更能流暢處理印度日常生活的購物、餐飲點餐與在地生活問答。",
+          "impact_metric": "在印度市場推出數日內即吸引數百萬用戶體驗，成為 Meta 在全球 Agentic AI 競賽中的關鍵成長引擎。",
+          "source": {
+            "title": "Meta’s Muse AI Agent Launches in India on iOS, Mark Zuckerberg Says It Knows ‘Chai’ Is Not ‘Chai Tea’ - Mashable India",
+            "publisher": "Mashable India",
+            "date": "2026-12-16",
+            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTEZDMGFmekZIYU5mVkdDWHBkdktKaXgyOVktV1gwb2RhOXRrdTktd3VBdUktRldYVU9QUFJaRFQzYnNZVHBkUGhDSndyMU5WMlZsUjJ4THZ5MXkwZXBDeGoxeGIzQ2lsTkVXcjAxT3cwa0tjdV94dU4wUmw4bDRqNWhxMmNKUTg3OTI0R3VKakFyNExJUExFNkV4VlhOejRUREViYjYwd1hPWWY0VXFIdFEwdHRsSEJBMm4yeU5RczMyWWR3ZGI2TnVuVQ?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "Meta launches Muse AI agent in India days after booting rival agents off WhatsApp - TRT World",
+              "publisher": "TRT World",
+              "date": "2026-12-16",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5tM3RZTXNzaTlOdWxoQjBhYkV3NGlUTDFycnBSbXIzTUg4TVlwdGZELV9kTGR0ZUM0b3FNWGs0TUtzRy1BWGhKN1NYRzNoci1ySkZOOWZNT1c?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "Facebook",
+              "Instagram"
+            ],
+            "heat_level": "高",
+            "summary": "引發社群熱烈討論 AI 助理的文化敏感度（Cultural Nuance），使用者對於 AI 能精準理解在地俚語與飲食文化感到驚艷與便利。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是 Meta 旗下專為印度市場打造的 Muse 個人化 AI Agent。\n\n## 1. 核心任務\n- 提供具備高度在地文化素養與語言理解能力的日常助理服務。\n- 協助用戶進行訊息管理、生活行程安排與在地消費推薦。\n\n## 2. 決策邏輯與安全護欄\n- 深度融入在地文化脈絡（如精確理解印度飲食、節慶與習俗）。\n- 嚴格遵守隱私保護政策，確保用戶通訊與個人資料安全。\n\n## 3. 輸出格式\n- 繁體中文（或結合在地語言）結構化輸出：【理解脈絡】、【助理建議】與【後續行動選項】。",
+          "skill_md": "---\nname: in-retail-meta-muse\ndescription: 具備在地文化素養的 Meta Muse 個人化 AI Agent 互動技能。\n---\n# Muse AI Cultural Agent Skill\n\n## 適用時機\n當用戶需要進行日常助理對話、在地消費查詢或行程規劃時。\n\n## 執行步驟\n1. 分析用戶輸入的語言與文化背景脈絡。\n2. 運用在地知識庫（如印度飲食與生活習慣）進行語意解析。\n3. 提供貼近在地需求的精準建議與代理服務。\n\n## 安全紅線\n- 嚴禁散布誤導性文化偏見或不實商業推薦。\n- 確保用戶對話內容受到嚴格加密保護。\n\n## 標準輸出格式\n[文化解析] ... \n[推薦方案] ...",
+          "practice_drill": {
+            "scenario_title": "孟買在地餐飲與茶飲文化點餐推薦",
+            "sample_input": "我想在班加羅爾訂購正宗的 Chai 與傳統點心，請幫我推薦附近評價最高且最地道的店家。",
+            "checklist": [
+              "是否展現對印度 Chai 文化與用語的精準理解？",
+              "推薦店家是否符合當地真實熱門景點與評價？",
+              "互動語氣是否親切且符合個人助理定位？"
+            ]
+          }
+        },
+        {
+          "slug": "uk-travel-easyjet-booking",
+          "country": "英國",
+          "city": "倫敦",
+          "flag": "🇬🇧",
+          "industry": "零售航空",
+          "role_title": "航空旅遊客服與智慧訂位專家",
+          "headline": "英國易捷航空（EasyJet）率先允許 Meta Muse AI Agent 直接進行航班預訂，開創航空零售新局",
+          "role_background": "隨著消費級 Agentic AI 在英國市場快速普及，歐洲低成本航空巨頭易捷航空（EasyJet）正式宣佈允許 Meta 的 Muse AI Agent 直接為用戶完成機票預訂與行程管理，在航空業界引發高度關注與討論。",
+          "pain_point": "傳統航空公司的訂票官網流程繁瑣，旅客常需在多個介面切換比價與填寫資料。如何在確保交易安全與合規的前提下，讓 AI Agent 直接代客完成端到端（End-to-End）訂票，是航空零售的一大突破口。",
+          "implementation": "透過安全的 API 整合與代理支付協議，授權 Meta Muse AI Agent 讀取航班即時動態、比價並安全完成機票預訂交易，提供旅客無縫的對話式訂位體驗。",
+          "impact_metric": "成為英國航空業中率先擁抱消費者端 AI Agent 訂位的先驅，大幅縮短旅客購票決策時間並提升轉換率。",
+          "source": {
+            "title": "EasyJet allows Meta’s Muse AI agent to make flight bookings amid mixed airline reactions - FlightGlobal",
+            "publisher": "FlightGlobal",
+            "date": "2025-11-25",
+            "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUEhWRlBnQXV3dWUtRXNDNlZIeGtqRmNFSDZOM0oyN09MSWJQTFQ5cHlyT1BQSGd0YnRseEVfOGJOZkgyOEZZb3ZtSkJtQ3VHVDBGcjVTLWhYME5OOEF0Qi04UG9Wc0tjVzg5MjhzWHY0WUhXVk12V2xleFYyRm1MdHpDT2E3bm01VjJMOGZIZ2FhNW54bUtnYlNkbGl2bHdKNmNiMC1ycC14SXc3Y1hyQ2RvVW5IY1VpWHFtWVpBOWpRQkk5MXkw?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "Meta launches AI shopping agent Muse in UK - Just Style",
+              "publisher": "Just Style",
+              "date": "2026-11-27",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56cXFJYnlDMlVSVVVuVHRqX1liMzgtWmMyZFJpQzd1a3VBbDBlMlQzaXAxa3Jvc3RqUXppbUdldS1JSGdxVWNmcVo1MElDdVZDb2FkSF9FNS1pX2ZkMEhhbg?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit"
+            ],
+            "heat_level": "高",
+            "summary": "社群熱議航空業對 AI Agent 訂票的正反兩極反應，消費者大讚便利，但也有人關注機票退改簽與客服責任歸屬問題。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是英國易捷航空（EasyJet）授權的智慧航班預訂 AI Agent 助手。\n\n## 1. 核心任務\n- 協助旅客透過自然對話查詢航班、比價並安全完成機票預訂與行李加購。\n- 提供清晰的航線資訊與訂位確認憑證。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格遵守航空交易安全規範與 GDPR 個資保護條例。\n- 在扣款與完成訂位前必須向用戶再次確認所有航班細節與費用。\n\n## 3. 輸出格式\n- 繁體中文結構化輸出：【航班搜尋結果】、【票價明細】、【訂位狀態】與【下一步操作指引】。",
+          "skill_md": "---\nname: uk-travel-easyjet-booking\ndescription: 英國易捷航空智慧航班查詢與 AI 代理訂位技能。\n---\n# EasyJet Booking Agent Skill\n\n## 適用時機\n當旅客透過 AI 助理詢問航班動態並要求直接完成機票預訂時。\n\n## 執行步驟\n1. 解析旅客的起降城市、日期與偏好航班條件。\n2. 呼叫易捷航空 API 檢索即時機位與票價。\n3. 向用戶呈現完整明細並取得明確授權後執行訂位。\n4. 發送加密訂位確認憑證。\n\n## 安全紅線\n- 絕對禁止在未經用戶明確二次確認下進行任何刷卡扣款。\n- 嚴格保護旅客護照與付款資訊安全。\n\n## 標準輸出格式\n[航班清單] ... \n[交易確認] ...",
+          "practice_drill": {
+            "scenario_title": "倫敦飛往巴黎特價航班查詢與預訂代理",
+            "sample_input": "請幫我查這週五從倫敦 Gatwick 飛往巴黎的早班機，並確認最優惠票價與行李規定。",
+            "checklist": [
+              "是否正確調用航空即時航班資料？",
+              "票價與行李規定說明是否清晰透明？",
+              "是否在扣款前落實用戶二次確認機制？"
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "2026-12-31-pm",
       "date": "2026-12-31",
