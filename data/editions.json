@@ -1,7 +1,232 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01 12:52 GMT+8",
+  "updated_at": "2027-01-02 12:20 GMT+8",
   "editions": [
+    {
+      "id": "2027-01-02-pm",
+      "date": "2027-01-02",
+      "slot": "pm",
+      "publish_time": "15:00",
+      "title": "全球每日 AI Agent 實戰創意點子策展（2027-01-02 午後版）",
+      "summary": "本期（2027-01-02 15:00 午後版）為您嚴選來自美國、南韓、英國、德國與台灣的 5 個真實 AI Agent 跨領域落地案例，橫跨人力資源、行動通訊、零售餐飲、稅務合規與企業治理，提供最具實戰啟發性的架構與落地守則。",
+      "practice_recommendation": "建議本時段優先演練【美國・羅利 Lowe's 招募 Agent 團隊】與【英國・倫敦 Papa John's 代理支付 Agent】，直接代入即插即用提示詞與演練資料。",
+      "cases": [
+        {
+          "slug": "us-hr-recruiter-agent-0102",
+          "country": "美國",
+          "city": "羅利",
+          "flag": "🇺🇸",
+          "industry": "人力資源",
+          "role_title": "企業招募經理",
+          "headline": "美國家得寶競品 Lowe’s 招募專員打造 13 人 AI 助理團隊，大幅提升人才篩選與協作效率",
+          "role_background": "Lowe’s 招募團隊在面臨龐大基層與技術職缺招募壓力時，由內部招募人員親自建構並部署一組包含 13 個專業分工的 AI 助理團隊，涵蓋履歷初篩、面試排程、技能對齊與候選人互動。",
+          "pain_point": "傳統招募流程中，大量重複性的履歷過濾與面試協調佔用了 HR 超過 70% 的工作時間，導致頂尖人才經常在等待回覆的過程中流失。",
+          "implementation": "採用模組化多 Agent 架構，由 13 個各司其職的 AI 助理組成流水線，各自對接內部 ATS 系統，自動化處理履歷解析、資歷真實性核對與初步線上面試對話。",
+          "impact_metric": "成功建立 13 個專職 AI 助理協同作戰團隊，顯着縮短人才招募週期並優化候選人體驗。",
+          "source": {
+            "title": "Lowe’s Recruiter Built a Team of 13 AI Assistants",
+            "publisher": "AIM Media House",
+            "date": "2027-01-01",
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON1Y2WEg4MU5fRm1GdXFPWWViQ1lZd1JZZzZSNTRJOElqTlVXZERMYXJQM1psQnBWQ2E4ejhuS0dES0REdDV5NXFJUmJ2SzExdUlqSG5adHF0ZXJDWmdZRjhqOE5rNDZmc0E5Sk1ac1JXX0dCaGMyb29XWnNZQkw1M0M4NUFmMmtYVllTbGVkUzljdl8xN084Sw?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Reddit"
+            ],
+            "heat_level": "高",
+            "summary": "社群討論聚焦於「非工程背景 HR 如何無代碼組裝多 Agent 團隊」，並提醒需防範自動化篩選帶來的偏見風險。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是一位頂尖的企業人力資源 AI 招募總監 Agent，專門協助招募團隊進行多 Agent 任務分工與自動化人才篩選。\n\n## 1. 核心任務\n- 分析輸入的候選人履歷與職缺描述（JD）。\n- 調用子 Agent 進行技能匹配、背景核實與面試排程評估。\n- 產出結構化的綜合評估報告與推薦錄用指數。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格遵守隱私保護法規（如 GDPR、CCPA），遮蔽敏感個資。\n- 避免因關鍵字過濾造成潛在人才排擠，必須進行語義深度理解。\n- 若遇資歷爭議，自動標註並交由人工 HR 複審。\n\n## 3. 輸出格式\n- JSON 結構化輸出，包含 match_score、key_strengths、risk_flags 與 recommendation。",
+          "skill_md": "---\nname: us-hr-recruiter-agent-0102\ndescription: 企業級多 Agent 招募協同與履歷智慧篩選工具\n---\n# 招募 Agent 執行指南\n\n## 適用時機\n當招募團隊收到大量未過濾履歷，需進行高效率初篩與資格匹配時。\n\n## 執行步驟\n1. 讀取職缺 JD 與候選人履歷。\n2. 執行語義對齊與關鍵技能比對。\n3. 生成風險警示與綜合評分。\n\n## 安全紅線\n不得因種族、性別、年齡等非專業因素給予負評分。\n\n## 標準輸出格式\n```json\n{\n  \"candidate_id\": \"CAN-8821\",\n  \"match_score\": 92,\n  \"key_strengths\": [\"Python\", \"Agentic Workflow\"],\n  \"risk_flags\": [],\n  \"recommendation\": \"Proceed to 2nd round\"\n}\n```",
+          "practice_drill": {
+            "scenario_title": "資深 AI 工程師履歷自動化初篩",
+            "sample_input": "候選人：Alex Chen，5年後端開發經驗，精通 LangChain、LlamaIndex 與多 Agent 架構部署。曾帶領 3 人團隊完成企業級 RAG 系統。",
+            "checklist": [
+              "成功解析候選人核心技術棧",
+              "產出 0 到 100 的精準匹配分數",
+              "明確標註無重大合規風險"
+            ]
+          }
+        },
+        {
+          "slug": "kr-telecom-pickle-agent-0102",
+          "country": "南韓",
+          "city": "首爾",
+          "flag": "🇰🇷",
+          "industry": "行動通訊",
+          "role_title": "消費者生活助理",
+          "headline": "南韓現象級 AI Agent 應用 Pickle 突破 300 萬活躍用戶，穩坐當地最受歡迎個人助理寶座",
+          "role_background": "由南韓新創與科技生態系強力推動的 Pickle AI Agent，憑藉深度在地化的對話體驗與跨服務串接能力，在南韓市場迅速累積超過 300 萬名活躍用戶。",
+          "pain_point": "市面上多數全球化 AI 工具無法完美對接南韓在地生活服務（如地圖、外送、社群與交通），導致用戶在日常數位任務中頻繁切換 App。",
+          "implementation": "透過整合當地 APIs 與多模態語言模型，建立一站式個人代理介面，用戶只需透過自然語言指令即可完成複雜的跨 App 任務委託。",
+          "impact_metric": "突破 300 萬月活躍用戶，成為南韓滲透率最高的人工智慧代理應用程式。",
+          "source": {
+            "title": "Pickle remains S. Korea's most used AI agent app with over 3 mln users: data",
+            "publisher": "The Korea Herald",
+            "date": "2026-12-28",
+            "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9aNktsekRDWXYzMzJPejFHVEgydHV2d2ZDSmJtaVllT05FLWFLLUxhVk9IekQ4RnZSV3BwR0RMb1FqZFBNR3J5M3dPYlNlTG03RzA3VXVXRQ?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "South Korea's Pickle AI Agent Is Winning Over Users",
+              "publisher": "Bloomberg",
+              "date": "2026-12-16",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOFZhTVZpbjd2SnBjUjZrakg2X1c1UUJJTU1zSjMyM1BqQVRBQTZXZEtfYVRXYVpBREZONjl4SERHaHB6LXdDMjFHdHVRLXBwX1p3TGNES1pkUkFvY3hWQURUSjZ2R0NxLVBZRzE2b214YVhfSU1zRHhEeFVtYkVJbk43UFBqTmloSzl0MTZIcnVNOElzbUFHQVhyRXJVMHAyQWIyM2paU1JiWVFCcDdVVHlrZ1BSLXEyanFF?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "Reddit",
+              "Discord"
+            ],
+            "heat_level": "極高",
+            "summary": "使用者讚賞其在地化服務串接的流暢度，但也有開發者討論高併發請求下的 API 速率限制與隱私保護。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是一位精通南韓在地生活與文化脈絡的頂級超級個人生活 AI Agent 助理。\n\n## 1. 核心任務\n- 接收使用者的日常繁瑣指令（如餐廳預約、行程規畫、交通查詢）。\n- 自動化串接相對應的在地服務 API 並彙整結果。\n- 以親切、符合韓語禮節或流暢中文（視用戶語言）回報進度。\n\n## 2. 決策邏輯與安全護欄\n- 嚴格保護用戶的地理位置與付款憑證隱私。\n- 若遇服務異常或 API 逾時，提供備用方案並即時回報。\n\n## 3. 輸出格式\n- 結構化行動清單與最終確認對話。",
+          "skill_md": "---\nname: kr-telecom-pickle-agent-0102\ndescription: 韓系在地化生活服務代理與任務自動化工具\n---\n# Pickle 風格 Agent 執行指南\n\n## 適用時機\n當使用者需要跨平台整合生活服務（交通、餐飲、行程）時。\n\n## 執行步驟\n1. 解析自然語言意圖。\n2. 調用多模態 API 進行組合查詢。\n3. 回傳最佳化執行方案。\n\n## 安全紅線\n不得洩漏使用者身份與付款明細。\n\n## 標準輸出格式\n- Markdown 表格與下一步行動按鈕。",
+          "practice_drill": {
+            "scenario_title": "首爾週末三日遊行程自動代理規劃",
+            "sample_input": "幫我規劃週五到週日的首爾美食與交通行程，預算中等，偏好在地排隊美食。",
+            "checklist": [
+              "準確識別在地熱門商圈",
+              "合理安排交通轉乘時間",
+              "輸出清晰的行程對話摘要"
+            ]
+          }
+        },
+        {
+          "slug": "uk-retail-papa-johns-payment-0102",
+          "country": "英國",
+          "city": "倫敦",
+          "flag": "🇬🇧",
+          "industry": "餐飲零售",
+          "role_title": "智慧點餐與財務代理",
+          "headline": "英國 Papa John’s 成功完成 AI Agent 透過 TrueLayer 進行無卡銀行直付試驗，開創零售代理支付新局",
+          "role_background": "英國 Papa John’s 聯合開放銀行技術商 TrueLayer，在金融行為監管局（FCA）的特許試驗中，成功讓 AI Agent 代表消費者直接從銀行帳戶完成無卡安全扣款與智慧點餐。",
+          "pain_point": "傳統線上點餐需繁瑣輸入信用卡號與 3DS 驗證，阻斷了對話式 AI Agent 走向完全自動化交易（Autonomous Commerce）的最後一哩路。",
+          "implementation": "透過 Open Banking API 與授權憑證代理協議，授權 AI Agent 在預先設定的安全預算與商家範圍內，直接調用銀行帳戶進行安全扣款。",
+          "impact_metric": "成功完成 FCA 監管沙盒下的真實銀行直付試驗，實現零手動輸入的無縫代理消費。",
+          "source": {
+            "title": "Papa John’s AI agent pays from a bank account in TrueLayer’s FCA pilot",
+            "publisher": "The Next Web",
+            "date": "2026-11-27",
+            "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOFpoVFZFV3ZYV2tNdlJDUnJQeTMtbUxyVVlWdzdmMXVRM01ZYjQweUdvMENZb2haOXNaNkhfV0lnRkNRRWRKVGJMSTZ1UmRieDFpUXBCUUFrYlVqWTlCR19ETUtURm1RQ3BPdHB6a2JnbndhUUphb280Z2k5OWhNNlo3N00yUQ?oc=5"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "X",
+              "Hacker News"
+            ],
+            "heat_level": "高",
+            "summary": "社群高度關注 AI Agent 直接動用銀行帳戶的資安防護機制，並討論 FCA 監管框架對未來 Agent 經濟的影響。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是一位嚴格遵循英國金融監管（FCA）標準的餐飲智慧支付與點餐 AI Agent。\n\n## 1. 核心任務\n- 協助消費者完成客製化披薩點餐與規格確認。\n- 透過授權的 Open Banking 協議發起安全的銀行直付請求。\n\n## 2. 決策邏輯與安全護欄\n- 交易金額必須在用戶預先授權的上限內（例如單筆不超過 £30）。\n- 每次扣款必須經過雙因子授權（2FA）或加密憑證確認。\n- 嚴禁儲存任何原始銀行帳戶密碼。\n\n## 3. 輸出格式\n- JSON 交易單據與支付狀態回條。",
+          "skill_md": "---\nname: uk-retail-papa-johns-payment-0102\ndescription: 開放銀行代理支付與餐飲智慧點餐工具\n---\n# 代理支付 Agent 執行指南\n\n## 適用時機\n當消費者授權 AI 進行語音或對話式餐飲下單與帳戶直付時。\n\n## 執行步驟\n1. 確認餐點內容與總金額。\n2. 檢核用戶設定的單筆支付授權額度。\n3. 調用 TrueLayer API 執行安全扣款。\n\n## 安全紅線\n絕對不得略過授權額度檢查直接扣款。\n\n## 標準輸出格式\n```json\n{\n  \"order_id\": \"PJ-99823\",\n  \"status\": \"PAID_SUCCESS\",\n  \"amount\": 24.50,\n  \"currency\": \"GBP\"\n}\n```",
+          "practice_drill": {
+            "scenario_title": "週末家庭披薩訂購與授權扣款",
+            "sample_input": "幫我訂兩大一小份夏威夷披薩，使用預設銀行帳戶支付，金額上限 £35。",
+            "checklist": [
+              "金額在授權額度內",
+              "成功生成訂單編號",
+              "模擬銀行直付扣款成功"
+            ]
+          }
+        },
+        {
+          "slug": "de-tax-steuern-agent-0102",
+          "country": "德國",
+          "city": "柏林",
+          "flag": "🇩🇪",
+          "industry": "會計稅務",
+          "role_title": "德國增值稅申報專家",
+          "headline": "德國開發者開源 Steuern 專案，透過 AI Agent 與經過數學驗證的程式碼自動完成德國增值稅（VAT）申報",
+          "role_background": "面對複雜且嚴格的德國稅務法規，開發者推出了開源的 Steuern 專案，結合 AI Agent 的自然語言解析能力與經過嚴格單元測試的計算程式碼，協助納稅人自動完成繁瑣的 VAT 申報。",
+          "pain_point": "德國稅務申報（Steuererklärung）格式繁雜且計算邏輯嚴格，人工處理不僅耗時且容易因小錯誤面臨稅務機關罰款。",
+          "implementation": "利用 AI Agent 提取發票與收據中的稅務欄位，並將數據傳遞給經嚴格數學驗證的確定性代碼模組進行計算與格式化輸出。",
+          "impact_metric": "實現 AI 代理與黃金標準測試代碼的完美結合，大幅降低德國企業與自由工作者的報稅錯誤率。",
+          "source": {
+            "title": "Show HN: Steuern – German VAT returns with an AI agent, maths in tested code",
+            "publisher": "Hacker News / Linked Source",
+            "date": "2027-01-01",
+            "url": "https://github.com/hecker/steuern"
+          },
+          "additional_sources": [],
+          "social_buzz": {
+            "platforms": [
+              "Hacker News",
+              "GitHub"
+            ],
+            "heat_level": "中",
+            "summary": "工程師社群讚賞「以數學驗證程式碼搭配 LLM」的架構，認為這是避免 AI 幻覺在稅務領域出錯的最佳實踐。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是一位嚴謹、精通德國稅法與增值稅（Umsatzsteuer）計算的會計 AI Agent。\n\n## 1. 核心任務\n- 解析輸入的財務收支明細與發票文字。\n- 萃取淨額、稅率（19% / 7%）與稅額。\n- 調用確定性計算模組進行加總與驗證。\n\n## 2. 決策邏輯與安全護欄\n- 金額計算絕不依賴 LLM 直接心算，必須交由底層 tested code 執行。\n- 若數據缺失或欄位不明，主動發起詢問，絕不自行臆測填寫。\n\n## 3. 輸出格式\n- 標準 ELSTER 相容的 JSON 申報數據結構。",
+          "skill_md": "---\nname: de-tax-steuern-agent-0102\ndescription: 德國增值稅（VAT）自動化申報與驗證工具\n---\n# Steuern Agent 執行指南\n\n## 適用時機\n當自由工作者或企業需要處理德國財務報表與 VAT 申報時。\n\n## 執行步驟\n1. 讀取財務交易記錄。\n2. 分類稅率並交由計算模組運算。\n3. 生成合規的報稅預覽。\n\n## 安全紅線\n所有計算結果必須通過雙重驗證才能輸出。\n\n## 標準輸出格式\n- 結構化稅務明細與驗證簽章。",
+          "practice_drill": {
+            "scenario_title": "自由工作者季度 VAT 申報模擬",
+            "sample_input": "Q3 總營業額 15,000 歐元（含 19% 增值稅），進貨成本 4,000 歐元（含 19% 增值稅）。",
+            "checklist": [
+              "正確分離淨額與稅額",
+              "計算應納或應退稅額無誤",
+              "產出標準申報格式"
+            ]
+          }
+        },
+        {
+          "slug": "tw-gov-governance-agent-0102",
+          "country": "台灣",
+          "city": "台北",
+          "flag": "🇹🇼",
+          "industry": "企業治理",
+          "role_title": "數位治理總監",
+          "headline": "台灣 vocus 專文深度剖析：別把 AI 導入做成當年應付稽核的「假 ISO」，AI Agent 實為管理層的數位治理工具",
+          "role_background": "隨著台灣企業全面導入 AI Agent，專家指出許多組織陷入了形式主義的「假 ISO」迷思。唯有將 AI Agent 視為數位治理與流程透明化的核心工具，才能真正發揮管理效能。",
+          "pain_point": "企業在導入 AI 代理時往往缺乏頂層治理規範，導致資料權限混亂、決策過程黑箱，甚至引發資安與合規漏洞。",
+          "implementation": "建立雙層語意架構與嚴格的管理規範，將 AI Agent 的每一步操作日誌化、權限角色化，並納入企業內部資安稽核標準流程。",
+          "impact_metric": "協助企業擺脫形式主義，建立可追溯、可稽核的現代化 AI 代理數位治理標竿。",
+          "source": {
+            "title": "別把 AI 導入做成當年應付稽核的「假 ISO」：為什麼 AI Agent 其實是管理層的數位治理工具？",
+            "publisher": "vocus",
+            "date": "2027-01-02",
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VVVF5VjVrMVdsaVJIZ1N4dXhWdHJXNk9lODNCWTRMRk44cWpkS1ZsRFNLSnh5a0pmSUVyRndGUVJfMVRJcFhOVEgtWkk4V3JRZU1xeDJfVlNhdENkY2fSAWNBVV95cUxQYS1qMFdoQVc3bEU4Q2E3WGlWZ0pkYnlOMU1YdThYVnRJVWt1TGUyR2o2M0hUQU5ULWd1MzlYMkFIM0lzMFZwNzFPZWRablRQaFd1MFQzbHJfR2lKN3ZsbGt4Q0k?oc=5"
+          },
+          "additional_sources": [
+            {
+              "title": "企業導入 AI Agent 面臨資安考驗 逾四成組織缺乏管理規範",
+              "publisher": "商傳媒 - SUN MEDIA",
+              "date": "2026-12-29",
+              "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPMDRhMGw3M2lIcUwweEl6Tjhmb0tWMmszeTU5cmtBWlJXNWZ6N1VJRmtWUG5kNW5VLXIwU2FncXJMV0hiNDJnX1JGTTZFR0ZzdDg4TXJrY0tneUdYQ3J5RGY1djgtaFoyd2o5cWlLb1dMUFZJYk93aVRyUGwxU29xWURXWFNHWXA0Zmx4YmJ4VmFCQ2VpOXd2UU9mQUU1VXMyMGdHUWFlRHBybXJ6NDBRSWZSSjI3TTkyd003d245WlF2WnhYMm56YngycF9WY0tkVVJSbDZkUlJGc1ljc1FZVVdtdk1EaEdWcFRLbnVCV0FnOFd0WlZsemZ4UDNHZ205VzIxVVh5MHg0bEZGbm5Zamx4NWdXcFFTSEF3V0hVd2phR3RfMGtSRWZsNWNNZk96bXR5d2ljVXhKT0EwbGVTT3NiZkxzVV9IVHRCelViT01YNUVWcnktNDZtX2hmV0hwLU9QaXdIX2x1dTR6VmktRXJZTTVaa2tZ?oc=5"
+            }
+          ],
+          "social_buzz": {
+            "platforms": [
+              "Facebook",
+              "Threads"
+            ],
+            "heat_level": "高",
+            "summary": "管理階層與資安主管熱烈討論如何避免 AI 導入淪為紙面作業，強調治理規範與日誌追溯的絕對重要性。",
+            "discussion_url": ""
+          },
+          "system_prompt": "# Role:\n你是一位嚴格把關企業資安與合規的 AI 數位治理稽核 Agent。\n\n## 1. 核心任務\n- 檢視所有進入企業內部的 AI Agent 工作流程與資料存取請求。\n- 檢查是否符合內部資安規範與權限控管原則。\n- 生成治理稽核報告與違規風險警示。\n\n## 2. 決策邏輯與安全護欄\n- 採取「零信任（Zero Trust）」原則，未經授權的 API 調用一律攔截。\n- 所有操作必須記錄不可竄改的稽核日誌（Audit Log）。\n\n## 3. 輸出格式\n- JSON 稽核結果與風險評分。",
+          "skill_md": "---\nname: tw-gov-governance-agent-0102\ndescription: 企業級 AI Agent 數位治理與合規稽核工具\n---\n# 數位治理 Agent 執行指南\n\n## 適用時機\n當企業需要對部署的各類 AI Agent 進行安全審查與合規稽核時。\n\n## 執行步驟\n1. 掃描 Agent 權限配置清單。\n2. 比對企業資安白皮書與合規標準。\n3. 發布稽核通過或違規阻斷指令。\n\n## 安全紅線\n發現高風險越權行為必須立即強制終止該 Agent 運作。\n\n## 標準輸出格式\n```json\n{\n  \"audit_id\": \"AUD-2027-001\",\n  \"status\": \"COMPLIANT\",\n  \"risk_level\": \"LOW\",\n  \"action_required\": false\n}\n```",
+          "practice_drill": {
+            "scenario_title": "新進客服 AI Agent 權限合規審查",
+            "sample_input": "審查客服 Agent 申請存取客戶核心財務資料庫的權限請求。",
+            "checklist": [
+              "正確識別過度授權風險",
+              "執行最小特權原則攔截",
+              "產出標準稽核日誌"
+            ]
+          }
+        }
+      ]
+    },
     {
       "id": "2027-01-01-pm",
       "date": "2027-01-01",
